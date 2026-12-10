@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     ============================================================================
+
+     LAS COSAS QUE NO TE DIGO TODOS LOS DÍAS
+
+     Una experiencia web hecha para Camila (Camí)
+     Autor: José Manuel Navarrete Vázquez
+
+     ============================================================================
+     ============================================================================
+-->
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#F5F0E8">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <meta name="format-detection" content="telephone=no">
+
+  <title>Las cosas que no te digo todos los días</title>
+
+  <meta
+    name="description"
+    content="Para Camí. Una experiencia web hecha con todo mi amor."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    /* ======================================================================
+       PARTE 1: VARIABLES GLOBALES
+       ====================================================================== */
+
+    :root {
+
+      --marfil: #F5F0E8;
+      --crema: #EAE0D2;
+      --beige: #D6C3AA;
+      --dorado: #B79B72;
+      --dorado-claro: #c9ae84;
+      --cafe: #493D35;
+      --cafe-oscuro: #2F2721;
+      --gris: #8B8178;
+      --blanco: #FFFDF9;
+
+      --fuente-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --fuente-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --sombra-suave: 0 4px 20px rgba(73, 61, 53, 0.08);
+      --sombra-media: 0 8px 40px rgba(73, 61, 53, 0.14);
+      --sombra-fuerte: 0 20px 60px rgba(73, 61, 53, 0.22);
+      --sombra-video: 0 12px 40px rgba(0, 0, 0, 0.35);
+
+      --transicion: cubic-bezier(0.4, 0, 0.2, 1);
+      --transicion-rapida: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+      --radio: 4px;
+      --radio-pequeno: 2px;
+
+    }
+
+    /* ======================================================================
+       PARTE 2: RESET Y BASE
+       ====================================================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--marfil);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(183, 155, 114, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(183, 155, 114, 0.06) 0%, transparent 45%);
+      color: var(--cafe);
+      font-family: var(--fuente-sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: rgba(183, 155, 114, 0.3);
+      color: var(--cafe);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--marfil);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--beige);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--dorado);
+    }
+
+    /* ======================================================================
+       PARTE 3: BARRA DE PROGRESO
+       ====================================================================== */
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(183, 155, 114, 0.15);
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--dorado), var(--beige));
+      transition: width 0.8s var(--transicion);
+      box-shadow: 0 0 10px rgba(183, 155, 114, 0.5);
+    }
+
+    /* ======================================================================
+       PARTE 4: BOTÓN DE MÚSICA
+       ====================================================================== */
+
+    .music-btn {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      right: 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--blanco);
+      border: 1px solid rgba(183, 155, 114, 0.4);
+      color: var(--cafe);
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--sombra-media);
+      transition: all 0.4s var(--transicion);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .music-btn.available {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .music-btn:hover,
+    .music-btn:focus-visible {
+      transform: scale(1.08);
+      border-color: var(--dorado);
+      outline: none;
+    }
+
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+
+    .music-btn.playing {
+      background: var(--cafe);
+      color: var(--dorado);
+      border-color: var(--cafe);
+    }
+
+    .music-btn.playing .music-icon {
+      animation: musicPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    /* ======================================================================
+       PARTE 5: ESCENAS
+       ====================================================================== */
+
+    .scene {
+      display: none;
+      min-height: 100vh;
+      padding: 80px 24px 100px;
+      position: relative;
+      width: 100%;
+    }
+
+    .scene.active {
+      display: flex;
+      flex-direction: column;
+      animation: sceneIn 1s var(--transicion);
+    }
+
+    .scene-inner {
+      width: 100%;
+      max-width: 860px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    @keyframes sceneIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ======================================================================
+       PARTE 6: REVEAL
+       ====================================================================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 1s var(--transicion),
+        transform 1s var(--transicion);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ======================================================================
+       PARTE 7: TIPOGRAFÍA
+       ====================================================================== */
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--fuente-serif);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--cafe);
+    }
+
+    .small-caps {
+      font-family: var(--fuente-sans);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      font-weight: 500;
+    }
+
+    .ornament {
+      width: 40px;
+      height: 1px;
+      background: var(--dorado);
+      position: relative;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      background: var(--dorado);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+
+    .ornament::before {
+      left: -10px;
+    }
+
+    .ornament::after {
+      right: -10px;
+    }
+
+    /* ======================================================================
+       PARTE 8: BOTONES
+       ====================================================================== */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 40px;
+      font-family: var(--fuente-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radio-pequeno);
+      cursor: pointer;
+      transition: all 0.4s var(--transicion);
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      text-decoration: none;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--dorado);
+      outline-offset: 4px;
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--cafe);
+      color: var(--blanco);
+    }
+
+    .btn-primary:hover {
+      background: var(--dorado);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(183, 155, 114, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--gris);
+      border: 1px solid rgba(183, 155, 114, 0.4);
+    }
+
+    .btn-ghost:hover {
+      color: var(--cafe);
+      border-color: var(--dorado);
+      background: rgba(183, 155, 114, 0.06);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ======================================================================
+       PARTE 9: ESCENA 0 — PANTALLA DE INICIO
+       ====================================================================== */
+
+    .scene-start .scene-inner {
+      max-width: 640px;
+      gap: 40px;
+      text-align: center;
+      min-height: 80vh;
+      justify-content: center;
+    }
+
+    .start-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--dorado-claro), var(--dorado));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(183, 155, 114, 0.4);
+      position: relative;
+    }
+
+    .start-icon::before {
+      content: '♥';
+      color: var(--blanco);
+      font-size: 42px;
+      line-height: 1;
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      25% {
+        transform: scale(1.12);
+      }
+      50% {
+        transform: scale(1);
+      }
+      75% {
+        transform: scale(1.08);
+      }
+    }
+
+    .start-title {
+      font-family: var(--fuente-serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--cafe);
+      max-width: 580px;
+    }
+
+    .start-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+      color: var(--gris);
+      max-width: 520px;
+      line-height: 1.85;
+      font-style: italic;
+    }
+
+    .start-note {
+      font-size: 11px;
+      color: var(--dorado);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    .start-big-btn {
+      padding: 18px 56px;
+      font-size: 14px;
+      letter-spacing: 0.25em;
+    }
+
+    /* ======================================================================
+       PARTE 10: ESCENA 1 — DISCULPA
+       ====================================================================== */
+
+    .scene-disculpa .scene-inner {
+      max-width: 680px;
+      gap: 36px;
+      text-align: center;
+    }
+
+    .disculpa-title {
+      font-family: var(--fuente-serif);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--cafe);
+    }
+
+    .disculpa-text {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .disculpa-text p {
+      font-family: var(--fuente-serif);
+      font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+      line-height: 1.85;
+      color: var(--cafe);
+      font-weight: 400;
+    }
+
+    .disculpa-text p:first-child::first-letter {
+      font-size: 3.2em;
+      float: left;
+      line-height: 0.9;
+      padding: 4px 12px 0 0;
+      color: var(--dorado);
+      font-family: var(--fuente-serif);
+      font-weight: 500;
+    }
+
+    .disculpa-final {
+      font-style: italic;
+      color: var(--dorado) !important;
+      font-weight: 500 !important;
+      text-align: center;
+    }
+
+    /* ======================================================================
+       PARTE 11: ESCENA 2 — INTRO
+       ====================================================================== */
+
+    .scene-intro .scene-inner {
+      gap: 48px;
+      text-align: center;
+    }
+
+    .intro-title {
+      font-family: var(--fuente-serif);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.2;
+      max-width: 720px;
+      color: var(--cafe);
+    }
+
+    .intro-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+      color: var(--gris);
+      max-width: 560px;
+      line-height: 1.85;
+    }
+
+    /* ======================================================================
+       PARTE 12: ESCENA 3 — EXPLICACIÓN
+       ====================================================================== */
+
+    .explanation {
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .explanation p {
+      font-family: var(--fuente-serif);
+      font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+      line-height: 1.85;
+      color: var(--cafe);
+      font-weight: 400;
+    }
+
+    .explanation p:first-child::first-letter {
+      font-size: 3.5em;
+      float: left;
+      line-height: 0.9;
+      padding: 4px 12px 0 0;
+      color: var(--dorado);
+      font-family: var(--fuente-serif);
+      font-weight: 500;
+    }
+
+    /* ======================================================================
+       PARTE 13: ESCENA 4 — SOBRES
+       ====================================================================== */
+
+    .scene-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      max-width: 640px;
+    }
+
+    .scene-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .scene-header p {
+      color: var(--gris);
+      font-size: 0.95rem;
+      max-width: 520px;
+    }
+
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .envelope {
+      position: relative;
+      background: linear-gradient(180deg, var(--blanco), var(--crema));
+      border: 1px solid rgba(183, 155, 114, 0.3);
+      border-radius: var(--radio);
+      padding: 44px 28px 28px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      box-shadow: var(--sombra-suave);
+      transition: all 0.5s var(--transicion);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 200px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      background: linear-gradient(135deg, rgba(183, 155, 114, 0.10), transparent);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform 0.6s var(--transicion);
+      pointer-events: none;
+    }
+
+    .envelope:hover,
+    .envelope:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-media);
+      border-color: var(--dorado);
+      outline: none;
+    }
+
+    .envelope:hover::before {
+      transform: translateY(-6px);
+    }
+
+    .envelope:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .envelope-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--dorado-claro), var(--dorado));
+      color: var(--blanco);
+      font-family: var(--fuente-serif);
+      font-size: 17px;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(183, 155, 114, 0.4);
+      position: relative;
+      z-index: 1;
+    }
+
+    .envelope-title {
+      font-family: var(--fuente-serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--cafe);
+      position: relative;
+      z-index: 1;
+    }
+
+    .envelope-hint {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-top: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ======================================================================
+       PARTE 14: MODAL
+       ====================================================================== */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(47, 39, 33, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: fadeIn 0.4s var(--transicion);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      position: relative;
+      background: var(--blanco);
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radio);
+      padding: 56px 48px 48px;
+      box-shadow: var(--sombra-fuerte);
+      animation: modalIn 0.6s var(--transicion);
+      z-index: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(183, 155, 114, 0.3);
+      color: var(--cafe);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.3s var(--transicion);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      background: var(--crema);
+      border-color: var(--dorado);
+      outline: none;
+    }
+
+    .modal-title {
+      font-family: var(--fuente-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--cafe);
+      margin-bottom: 8px;
+      padding-right: 40px;
+    }
+
+    .modal-subtitle {
+      color: var(--gris);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(183, 155, 114, 0.25);
+      font-style: italic;
+    }
+
+    .modal-message {
+      font-family: var(--fuente-serif);
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: var(--cafe);
+      margin-bottom: 20px;
+      padding-left: 20px;
+      border-left: 2px solid rgba(183, 155, 114, 0.35);
+      animation: messageIn 0.6s var(--transicion) both;
+      opacity: 0;
+    }
+
+    @keyframes messageIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ======================================================================
+       PARTE 15: ESCENA 5 — DÍAS GRISES
+       ====================================================================== */
+
+    .scene-gris {
+      background: linear-gradient(180deg, #2a241f 0%, #1e1a16 100%);
+      color: var(--crema);
+      overflow: hidden;
+    }
+
+    .scene-gris .scene-inner {
+      max-width: 720px;
+      gap: 32px;
+    }
+
+    .scene-gris h2,
+    .scene-gris h3 {
+      color: var(--crema);
+    }
+
+    .scene-gris .scene-header p {
+      color: rgba(234, 224, 210, 0.7);
+    }
+
+    .scene-gris::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(183, 155, 114, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .rain-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .rain-drop {
+      position: absolute;
+      top: -40px;
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, rgba(214, 195, 170, 0.45));
+      animation: rainFall linear infinite;
+    }
+
+    @keyframes rainFall {
+      from {
+        transform: translateY(-60px);
+      }
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    .thought-card {
+      background: rgba(245, 240, 232, 0.94);
+      color: var(--cafe);
+      padding: 32px 36px;
+      border-radius: var(--radio);
+      box-shadow: var(--sombra-video);
+      position: relative;
+      z-index: 2;
+      border-left: 3px solid var(--dorado);
+      width: 100%;
+    }
+
+    .thought-card h3 {
+      font-family: var(--fuente-serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--cafe);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .thought-card p {
+      font-family: var(--fuente-serif);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #3a322c;
+    }
+
+    .thought-card p + p {
+      margin-top: 14px;
+    }
+
+    .final-quote {
+      font-family: var(--fuente-serif);
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      font-style: italic;
+      color: var(--dorado);
+      text-align: center;
+      line-height: 1.4;
+      padding: 24px 0;
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+    }
+
+    .typewriter.typing::after {
+      content: '▍';
+      color: var(--dorado);
+      animation: blink 0.9s steps(1) infinite;
+      font-style: normal;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* ======================================================================
+       PARTE 16: ESCENA 6 — CONSTRUIR
+       ====================================================================== */
+
+    .build-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 16px;
+    }
+
+    .build-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .build-number {
+      font-family: var(--fuente-serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--dorado);
+      line-height: 1;
+      padding-top: 8px;
+      border-top: 1px solid rgba(183, 155, 114, 0.4);
+    }
+
+    .build-item p {
+      font-family: var(--fuente-serif);
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: var(--cafe);
+    }
+
+    .build-closing {
+      font-family: var(--fuente-serif);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+      color: var(--cafe);
+      text-align: center;
+      max-width: 640px;
+      line-height: 1.5;
+      margin-top: 24px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(183, 155, 114, 0.3);
+    }
+
+    /* ======================================================================
+       PARTE 17: ESCENA 7 — CARTA FINAL
+       ====================================================================== */
+
+    .letter-paper {
+      background: var(--blanco);
+      width: 100%;
+      max-width: 700px;
+      padding: 64px 56px;
+      border-radius: var(--radio-pequeno);
+      box-shadow: var(--sombra-fuerte);
+      position: relative;
+    }
+
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(183, 155, 114, 0.25);
+      pointer-events: none;
+      border-radius: 1px;
+    }
+
+    .letter-salute {
+      font-family: var(--fuente-serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--cafe);
+      margin-bottom: 28px;
+    }
+
+    .letter-paper p {
+      font-family: var(--fuente-serif);
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: var(--cafe);
+      margin-bottom: 20px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .letter-poem {
+      font-family: var(--fuente-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: var(--cafe);
+      text-align: center;
+      margin: 32px auto;
+      padding: 24px 0;
+      border-top: 1px solid rgba(183, 155, 114, 0.3);
+      border-bottom: 1px solid rgba(183, 155, 114, 0.3);
+      max-width: 460px;
+      white-space: pre-line;
+    }
+
+    .letter-signature {
+      font-family: var(--fuente-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--cafe);
+      margin-top: 32px;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .letter-signature strong {
+      font-weight: 500;
+      color: var(--dorado);
+      font-style: normal;
+      letter-spacing: 0.05em;
+    }
+
+    .letter-signature .para {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: var(--gris);
+    }
+
+    /* ======================================================================
+       PARTE 18: ESCENA 8 — CIERRE
+       ====================================================================== */
+
+    .scene-cierre .scene-inner {
+      text-align: center;
+      gap: 32px;
+      max-width: 640px;
+    }
+
+    .cierre-frase {
+      font-family: var(--fuente-serif);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--cafe);
+      max-width: 580px;
+    }
+
+    .cierre-gracias {
+      font-family: var(--fuente-serif);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--gris);
+      font-style: italic;
+    }
+
+    .cierre-nota {
+      font-size: 0.9rem;
+      color: var(--gris);
+      max-width: 440px;
+      line-height: 1.7;
+      padding-top: 24px;
+      border-top: 1px solid rgba(183, 155, 114, 0.25);
+    }
+
+    /* ======================================================================
+       PARTE 19: ESCENA 9 — VIDEO
+       ====================================================================== */
+
+    .scene-video .scene-inner {
+      max-width: 760px;
+      gap: 32px;
+      text-align: center;
+    }
+
+    .video-dedicatoria {
+      font-family: var(--fuente-serif);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-style: italic;
+      line-height: 1.85;
+      color: var(--cafe);
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 0;
+      border-top: 1px solid rgba(183, 155, 114, 0.3);
+      border-bottom: 1px solid rgba(183, 155, 114, 0.3);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      background: #1a1613;
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra-fuerte);
+      border: 1px solid rgba(183, 155, 114, 0.35);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .video-play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(47, 39, 33, 0.45);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: none;
+      cursor: pointer;
+      transition:
+        opacity 0.5s var(--transicion),
+        background 0.4s var(--transicion);
+      z-index: 2;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .video-play-btn:hover,
+    .video-play-btn:focus-visible {
+      background: rgba(47, 39, 33, 0.6);
+      outline: none;
+    }
+
+    .video-play-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .video-play-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--blanco);
+      color: var(--cafe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s var(--transicion);
+      position: relative;
+    }
+
+    .video-play-btn:hover .video-play-circle {
+      transform: scale(1.08);
+    }
+
+    .video-play-circle::before {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 22px solid var(--cafe);
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      margin-left: 6px;
+    }
+
+    .video-hint {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-top: 4px;
+    }
+
+    .video-nav {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s var(--transicion);
+    }
+
+    .video-nav.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ======================================================================
+       PARTE 20: RESPONSIVE
+       ====================================================================== */
+
+    @media (max-width: 720px) {
+
+      .scene {
+        padding: 60px 20px 80px;
+      }
+
+      .scene-inner {
+        gap: 28px;
+      }
+
+      .disculpa-text p:first-child::first-letter {
+        font-size: 2.6em;
+        padding: 2px 8px 0 0;
+      }
+
+      .explanation p:first-child::first-letter {
+        font-size: 2.8em;
+        padding: 2px 8px 0 0;
+      }
+
+      .start-icon {
+        width: 70px;
+        height: 70px;
+      }
+
+      .start-icon::before {
+        font-size: 32px;
+      }
+
+      .start-big-btn {
+        padding: 16px 44px;
+        font-size: 13px;
+      }
+
+      .modal-content {
+        padding: 44px 26px 32px;
+      }
+
+      .modal-message {
+        font-size: 1rem;
+        padding-left: 14px;
+      }
+
+      .letter-paper {
+        padding: 48px 28px;
+      }
+
+      .letter-paper::before {
+        inset: 10px;
+      }
+
+      .letter-paper p {
+        font-size: 1rem;
+        line-height: 1.85;
+      }
+
+      .letter-poem {
+        font-size: 1.05rem;
+        padding: 20px 0;
+      }
+
+      .thought-card {
+        padding: 24px 22px;
+      }
+
+      .thought-card h3 {
+        font-size: 1.15rem;
+      }
+
+      .thought-card p {
+        font-size: 0.98rem;
+      }
+
+      .build-item {
+        grid-template-columns: 36px 1fr;
+        gap: 14px;
+      }
+
+      .build-number {
+        font-size: 1.3rem;
+      }
+
+      .build-item p {
+        font-size: 1rem;
+      }
+
+      .envelopes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        padding: 12px 28px;
+        font-size: 12px;
+      }
+
+      .music-btn {
+        width: 44px;
+        height: 44px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        right: 16px;
+        font-size: 18px;
+      }
+
+      .video-play-circle {
+        width: 64px;
+        height: 64px;
+      }
+
+      .video-play-circle::before {
+        border-left: 16px solid var(--cafe);
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        margin-left: 4px;
+      }
+
+    }
+
+    @media (max-width: 400px) {
+
+      .nav-buttons .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .scene {
+        padding: 50px 16px 70px;
+      }
+
+      .disculpa-title {
+        font-size: 1.8rem;
+      }
+
+      .intro-title {
+        font-size: 1.9rem;
+      }
+
+      .start-title {
+        font-size: 1.7rem;
+      }
+
+      .letter-paper {
+        padding: 36px 20px;
+      }
+
+      .letter-paper::before {
+        inset: 8px;
+      }
+
+      .thought-card {
+        padding: 20px 18px;
+      }
+
+    }
+
+    /* ======================================================================
+       PARTE 21: ACCESIBILIDAD
+       ====================================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .rain-drop {
+        animation: none !important;
+        display: none;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .music-btn.playing .music-icon {
+        animation: none !important;
+      }
+
+      .start-icon::before {
+        animation: none !important;
+      }
+
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--dorado);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       AUDIOS
+       ======================================================================== -->
+
+  <audio id="song1" loop preload="auto">
+    <source src="SONG1.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="song2" loop preload="auto">
+    <source src="SONG2.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="song3" loop preload="auto">
+    <source src="SONG3.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ========================================================================
+       BOTÓN DE MÚSICA
+       ======================================================================== -->
+
+  <button
+    class="music-btn"
+    id="musicBtn"
+    aria-label="Activar o desactivar música"
+    aria-pressed="false"
+    title="Música"
+  >
+    <span class="music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- ========================================================================
+       BARRA DE PROGRESO
+       ======================================================================== -->
+
+  <div class="progress-bar" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL
+       ======================================================================== -->
+
+  <main id="app">
+
+    <!-- ======================================================================
+         ESCENA 0: PANTALLA DE INICIO
+         ====================================================================== -->
+
+    <section
+      class="scene scene-start active"
+      id="scene-0"
+      aria-label="Pantalla de inicio"
+    >
+      <div class="scene-inner">
+
+        <div
+          class="start-icon reveal"
+          data-delay="200"
+          aria-hidden="true"
+        ></div>
+
+        <span class="small-caps reveal" data-delay="500">
+          Para ti, Camí
+        </span>
+
+        <h1 class="start-title reveal" data-delay="700">
+          Las cosas que no te digo todos los días
+        </h1>
+
+        <p class="start-sub reveal" data-delay="1000">
+          Una experiencia hecha para ti. Con tiempo. Con calma. Con todo mi amor.
+        </p>
+
+        <div class="nav-buttons reveal" data-delay="1300">
+
+          <button
+            class="btn btn-primary start-big-btn"
+            data-action="next"
+          >
+            Comenzar
+          </button>
+
+          <span class="start-note">
+            🎵 Sube el volumen. La música empieza al tocar.
+          </span>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 1: DISCULPA
+         ====================================================================== -->
+
+    <section
+      class="scene scene-disculpa"
+      id="scene-1"
+      aria-label="Una disculpa antes de empezar"
+    >
+      <div class="scene-inner">
+
+        <span class="small-caps reveal" data-delay="100">
+          Antes de empezar
+        </span>
+
+        <div
+          class="ornament reveal"
+          data-delay="300"
+          aria-hidden="true"
+        ></div>
+
+        <h1 class="disculpa-title reveal" data-delay="500">
+          Camí, mi corazón...
+        </h1>
+
+        <div class="disculpa-text">
+
+          <p class="reveal" data-delay="800">
+            Te amo demasiado. Y quizá no te he dado detalles últimamente. Por eso quiero empezar pidiéndote una disculpa.
+          </p>
+
+          <p class="reveal" data-delay="1100">
+            Siempre te digo que te amo. Que me encantas. Que me fascinas. Que me gustas. Y es verdad, no lo digo por decirlo. Pero seamos sinceros: a veces las palabras se vuelven costumbre.
+          </p>
+
+          <p class="reveal" data-delay="1400">
+            Y no quiero que se vuelvan costumbre.
+          </p>
+
+          <p class="reveal" data-delay="1700">
+            Porque el amor no puede ser solo palabras bonitas. El amor también son acciones. Son detalles. Son cosas que se hacen, no solo se dicen.
+          </p>
+
+          <p class="reveal" data-delay="2000">
+            Y aunque estamos a la distancia, sé que puedo hacer algo por ti. Algo que no sea solo palabras. Algo que puedas guardar, releer, volver a sentir.
+          </p>
+
+          <p class="reveal" data-delay="2300">
+            Por eso hice esto. Es mi manera de decirte que siempre pienso en ti. Que siempre te amo. Que aunque no pueda estar contigo todo el tiempo, quiero que sepas que estoy aquí.
+          </p>
+
+          <p class="reveal disculpa-final" data-delay="2600">
+            Perdóname si últimamente no te lo he demostrado como mereces. Esto es para ti, Camí.
+          </p>
+
+        </div>
+
+        <div class="nav-buttons reveal" data-delay="3000">
+
+          <button class="btn btn-primary" data-action="next">
+            Quiero que sepas algo más
+          </button>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 2: INTRO
+         ====================================================================== -->
+
+    <section
+      class="scene scene-intro"
+      id="scene-2"
+      aria-label="Introducción"
+    >
+      <div class="scene-inner">
+
+        <span class="small-caps reveal" data-delay="100">
+          Para ti, Camí
+        </span>
+
+        <div
+          class="ornament reveal"
+          data-delay="300"
+          aria-hidden="true"
+        ></div>
+
+        <h1 class="intro-title reveal" data-delay="500">
+          Hay algunas cosas que quiero que sepas...
+        </h1>
+
+        <p class="intro-sub reveal" data-delay="1100">
+          No porque no te las haya dicho nunca, sino porque hay sentimientos que merecen algo más que unas cuantas palabras.
+        </p>
+
+        <div class="nav-buttons reveal" data-delay="1600">
+
+          <button class="btn btn-primary" data-action="next">
+            Descubrir
+          </button>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 3: EXPLICACIÓN
+         ====================================================================== -->
+
+    <section
+      class="scene"
+      id="scene-3"
+      aria-label="Una pequeña explicación"
+    >
+      <div class="scene-inner">
+
+        <div class="explanation">
+
+          <p class="reveal" data-delay="100">
+            A veces me acostumbro tanto a decirte que te amo, que te quiero y que me encantas, que olvido contarte todo lo que existe detrás de esas palabras.
+          </p>
+
+          <p class="reveal" data-delay="600">
+            Hay pensamientos que tengo sobre ti, cosas que admiro, pequeños detalles que guardo y sentimientos que quizá no siempre expreso de la manera en que quisiera.
+          </p>
+
+          <p class="reveal" data-delay="1100">
+            Y hay algo más: no quería contarte solo lo bonito. También quería contarte lo que pienso cuando los días no son tan fáciles. Porque el amor, para mí, no es solo la parte bonita.
+          </p>
+
+          <p class="reveal" data-delay="1500">
+            Por eso quise reunir algunas de esas cosas aquí. No es una lista de promesas perfectas ni una colección de palabras bonitas. Son pensamientos que quiero compartir contigo, Camí. Contigo, que eres mi niña, mi princesa enojona, mi niña berrinchuda. Contigo, que eres el amor de mi vida.
+          </p>
+
+        </div>
+
+        <nav
+          class="nav-buttons reveal"
+          data-delay="1900"
+          aria-label="Navegación"
+        >
+
+          <button class="btn btn-ghost" data-action="back">
+            Atrás
+          </button>
+
+          <button class="btn btn-primary" data-action="next">
+            Quiero leerlos
+          </button>
+
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 4: SOBRES
+         ====================================================================== -->
+
+    <section
+      class="scene"
+      id="scene-4"
+      aria-label="Las cosas que quiero que descubras"
+    >
+      <div class="scene-inner">
+
+        <div class="scene-header">
+
+          <span class="small-caps reveal" data-delay="100">
+            Seis sobres
+          </span>
+
+          <h2 class="reveal" data-delay="300">
+            Las cosas que quiero que descubras
+          </h2>
+
+          <p class="reveal" data-delay="600">
+            Toca cada sobre para abrirlo. No hay prisa: puedes leerlo todo, cerrarlo y volver cuando quieras.
+          </p>
+
+        </div>
+
+        <div
+          class="envelopes-grid"
+          id="envelopesGrid"
+          aria-live="polite"
+        ></div>
+
+        <nav
+          class="nav-buttons reveal"
+          data-delay="1200"
+          aria-label="Navegación"
+        >
+
+          <button class="btn btn-ghost" data-action="back">
+            Atrás
+          </button>
+
+          <button class="btn btn-primary" data-action="next">
+            Continuar
+          </button>
+
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 5: DÍAS GRISES
+         ====================================================================== -->
+
+    <section
+      class="scene scene-gris"
+      id="scene-5"
+      aria-label="Cuando lleguen los días grises"
+    >
+
+      <div class="rain-container" aria-hidden="true"></div>
+
+      <div class="scene-inner">
+
+        <div class="scene-header">
+
+          <span class="small-caps reveal" data-delay="100">
+            Una parte importante
+          </span>
+
+          <h2 class="reveal" data-delay="300">
+            Porque también habrá días grises...
+          </h2>
+
+          <p class="reveal" data-delay="600">
+            No quiero contarte solo lo bonito. También quiero contarte esto.
+          </p>
+
+        </div>
+
+        <article class="thought-card reveal" data-delay="200">
+
+          <h3>No siempre será sencillo</h3>
+
+          <p>
+            Sé que la vida no siempre es fácil. Ya lo hemos visto un poquito. Habrá situaciones que nos superen, días en los que las cosas no salgan como queremos y momentos en los que posiblemente no tengamos todas las respuestas.
+          </p>
+
+          <p>
+            No quiero fingir que nuestra historia estará libre de dificultades. Quiero que seamos conscientes de que amar también implica aprender a enfrentar la realidad.
+          </p>
+
+        </article>
+
+        <article class="thought-card reveal" data-delay="200">
+
+          <h3>Ya lo vivimos una vez</h3>
+
+          <p>
+            Me acuerdo de nuestra primera pelea. De cuando dejamos de hablar. De cómo me sentí esos días: extrañándote, con la cabeza dándome vueltas, con el cuerpo entero pidiéndome que te buscara.
+          </p>
+
+          <p>
+            Y me acuerdo también de cuando volvimos. De cuando te vi conectada y te invité a jugar. De cuando volvimos a conectar y todo se volvió más serio. Y aprendí algo que no sabía: que sin ti no era lo mismo. Que no quería estar sin ti. Que te extrañaba más de lo que podía explicar.
+          </p>
+
+        </article>
+
+        <article class="thought-card reveal" data-delay="200">
+
+          <h3>También podremos enojarnos</h3>
+
+          <p>
+            Habrá momentos en los que no estemos de acuerdo, en los que tengamos diferentes perspectivas o en los que alguna situación nos haga sentir mal.
+          </p>
+
+          <p>
+            Pero quiero que, incluso cuando estemos enojados, recordemos que no somos enemigos. Podemos tener diferencias sin dejar de respetarnos. Podemos expresar nuestro enojo sin lastimarnos intencionalmente. Podemos necesitar tiempo para tranquilizarnos sin convertir la distancia en indiferencia.
+          </p>
+
+        </article>
+
+        <article class="thought-card reveal" data-delay="200">
+
+          <h3>Quiero solucionar las cosas contigo</h3>
+
+          <p>
+            Si alguna vez discutimos, quiero que sepas que mi intención no será ganar una discusión ni demostrar quién tiene la razón. Quiero entender qué pasó, escuchar cómo te sentiste y encontrar una manera de solucionar aquello que nos haya lastimado.
+          </p>
+
+          <p>
+            Y también quiero tener la humildad de reconocer mis errores, pedir perdón cuando corresponda y demostrar con acciones que puedo hacerlo mejor. Sé que mi manera de pedir perdón es un poco intensa: quiero abrazarte, besarte, llenarte de mimos, hostigarte hasta que sepas que te amo. Pero también sé quedarme callado, admitir mis errores y pedir perdón con palabras. Y si algún día te lastimo, quiero que sepas que no fue mi intención. Quiero aprender a no hacerlo.
+          </p>
+
+        </article>
+
+        <article class="thought-card reveal" data-delay="200">
+
+          <h3>Incluso en los días tristes</h3>
+
+          <p>
+            Sé que cuando estás triste te quedas callada. Hablas poquito. Te pones pensativa. A veces no me dices lo que piensas y tengo que preguntarte. Y aunque a veces me gustaría que me lo dijeras sin que pregunte, también me gusta que me dejes entrar. Me gusta que me dejes estar.
+          </p>
+
+          <p>
+            No siempre tendremos la solución a los problemas del otro, pero podemos aprender a escuchar, abrazar emocionalmente, respetar los silencios y recordarnos que no tenemos que atravesarlo todo en soledad.
+          </p>
+
+        </article>
+
+        <article class="thought-card reveal" data-delay="200">
+
+          <h3>El amor también se construye</h3>
+
+          <p>
+            Quiero que nuestro amor sea más grande que nuestro orgullo, que nuestras ganas de entendernos sean más grandes que nuestras ganas de discutir y que nuestro deseo de construir algo bonito sea más fuerte que la dificultad de algunos momentos.
+          </p>
+
+          <p>
+            No significa que debamos ignorar nuestros problemas. Significa que quiero que aprendamos a resolverlos sin olvidar el cariño y el respeto que nos tenemos.
+          </p>
+
+        </article>
+
+        <article class="thought-card reveal" data-delay="200">
+
+          <h3>Siempre del mismo lado</h3>
+
+          <p>
+            Quiero que cuando tengamos un problema recordemos que estamos del mismo lado. Que no se trate de tú contra mí, sino de nosotros intentando encontrar una solución.
+          </p>
+
+          <p>
+            Quiero que, incluso cuando estemos enojados, recuerdes que siempre voy a estar ahí. Para escucharte. Para hablar. Para lo que necesites. Siempre presente. Y que sepas que, a pesar de todo, siempre te voy a amar. Que nunca me voy a cansar de ti. Que nunca te voy a dejar atrás.
+          </p>
+
+        </article>
+
+        <p
+          class="final-quote typewriter reveal"
+          data-delay="400"
+          data-text="No quiero que un mal momento nos haga olvidar todas las cosas bonitas que estamos construyendo."
+          data-speed="30"
+        ></p>
+
+        <nav
+          class="nav-buttons reveal"
+          data-delay="500"
+          aria-label="Navegación"
+        >
+
+          <button class="btn btn-ghost" data-action="back">
+            Atrás
+          </button>
+
+          <button class="btn btn-primary" data-action="next">
+            Continuar
+          </button>
+
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 6: CONSTRUIR CONTIGO
+         ====================================================================== -->
+
+    <section
+      class="scene"
+      id="scene-6"
+      aria-label="Lo que quiero construir contigo"
+    >
+      <div class="scene-inner">
+
+        <div class="scene-header">
+
+          <span class="small-caps reveal" data-delay="100">
+            Compromiso
+          </span>
+
+          <h2 class="reveal" data-delay="300">
+            Lo que quiero construir contigo
+          </h2>
+
+          <p class="reveal" data-delay="600">
+            Una relación bonita no se sostiene solo con sentimientos. También se construye con decisiones, responsabilidad y acciones. Y yo quiero construir algo contigo.
+          </p>
+
+        </div>
+
+        <div class="build-list">
+
+          <div class="build-item reveal" data-delay="100">
+            <span class="build-number">I</span>
+            <p>
+              Quiero que ambos podamos seguir creciendo como personas. Que tengamos nuestros sueños, nuestras metas, nuestros caminos, sin dejar de encontrar un lugar para nosotros. Tú tienes muchos sueños, Camí, y yo quiero verte cumplirlos. Todos. Uno por uno.
+            </p>
+          </div>
+
+          <div class="build-item reveal" data-delay="100">
+            <span class="build-number">II</span>
+            <p>
+              Quiero admirarte por lo que eres, por lo que haces y por todo aquello que deseas llegar a ser. Porque eres diferente, porque no eres una más, porque tienes carácter y firmeza y, aun así, conmigo eres dulce. Y yo contigo también.
+            </p>
+          </div>
+
+          <div class="build-item reveal" data-delay="100">
+            <span class="build-number">III</span>
+            <p>
+              No quiero que ninguno de los dos tenga que dejar de ser quien es para construir una relación. Quiero que podamos impulsarnos, acompañarnos y convertirnos en mejores versiones de nosotros mismos.
+            </p>
+          </div>
+
+          <div class="build-item reveal" data-delay="100">
+            <span class="build-number">IV</span>
+            <p>
+              Quiero aprender a escucharte incluso cuando no piense igual que tú. Y quiero que tú también me escuches a mí. Que podamos tener opiniones diferentes sin que eso nos separe.
+            </p>
+          </div>
+
+          <div class="build-item reveal" data-delay="100">
+            <span class="build-number">V</span>
+            <p>
+              Quiero que tengamos la confianza suficiente para hablar de lo que nos preocupa, de lo que nos hace felices y también de aquello que necesitamos mejorar. Ya hemos hablado de cosas fuertes, Camí. Ya hemos decidido pelear juntos. Y quiero que eso siga siendo así.
+            </p>
+          </div>
+
+          <div class="build-item reveal" data-delay="100">
+            <span class="build-number">VI</span>
+            <p>
+              Quiero que nuestras palabras tengan coherencia con nuestras acciones. Que no te prometa cosas que no puedo cumplir. Que lo que diga, lo haga. Que lo que sienta, lo demuestre. Porque tú mereces hechos, no solo palabras.
+            </p>
+          </div>
+
+          <div class="build-item reveal" data-delay="100">
+            <span class="build-number">VII</span>
+            <p>
+              Quiero que nos sigamos eligiendo libremente, no por obligación, miedo o costumbre, sino porque ambos encontremos razones para continuar construyendo algo bonito. Y yo ya encontré las mías: tú.
+            </p>
+          </div>
+
+        </div>
+
+        <p class="build-closing reveal" data-delay="200">
+          No quiero una relación en la que nunca existan problemas. Quiero una relación en la que ambos tengamos la voluntad de cuidarla.
+        </p>
+
+        <nav
+          class="nav-buttons reveal"
+          data-delay="400"
+          aria-label="Navegación"
+        >
+
+          <button class="btn btn-ghost" data-action="back">
+            Atrás
+          </button>
+
+          <button class="btn btn-primary" data-action="next">
+            Continuar
+          </button>
+
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 7: CARTA FINAL
+         ====================================================================== -->
+
+    <section
+      class="scene"
+      id="scene-7"
+      aria-label="Carta final"
+    >
+      <div class="scene-inner">
+
+        <div class="scene-header">
+
+          <span class="small-caps reveal" data-delay="100">
+            Una carta para ti
+          </span>
+
+          <h2 class="reveal" data-delay="300">
+            Hay cosas que quiero que sepas
+          </h2>
+
+        </div>
+
+        <div class="letter-paper reveal" data-delay="500">
+
+          <p class="letter-salute">Camí:</p>
+
+          <p>
+            Hay tantas cosas que siento por ti que a veces no sé ni por dónde empezar. Me acostumbré tanto a decirte que te amo, que te quiero, que me encantas, que olvidé contarte todo lo que hay detrás de esas palabras.
+          </p>
+
+          <p>Y hoy quiero contártelo.</p>
+
+          <p>
+            Quiero contarte que antes de ti yo tenía el corazón en silencio. Que había aprendido a sentir poco, a no esperar mucho, a quedarme quieto. Y que un día llegaste tú, con tu risa que no se calla, con tus berrinches, con tu manera de decirme «José Manuel» que me hace sentir regañado y amado al mismo tiempo, y mi pecho supo algo que mi cabeza todavía no entendía: que quería estar contigo desde el primer día.
+          </p>
+
+          <p>
+            Quiero contarte que me encanta cuando hablas y hablas porque estás feliz. Que me encanta cuando te ríes de algo que dije y no te das cuenta de que yo me estoy riendo de tu risa. Que me encanta que seas tú, sin filtros, sin máscaras, que digas «no» cuando algo no te gusta, que no te dobles para encajar.
+          </p>
+
+          <p>
+            Quiero contarte que admiro tus sueños, aunque a veces no sé si sueñas, jajaja, y que me emociona pensar en todos los que todavía nos quedan por cumplir. Admiro que seas miedosa y aun así no te quedes quieta. Admiro que ames las estrellas, que sueñes con contemplarlas de una manera especial y diferente. Admiro que pintes, que leas cuando te da por ahí, que escuches música, que hagas las cosas a tu manera. Me encantaría que sigas leyendo. Me encantaría que sigas pintando. Me encantaría que sigas siendo tú.
+          </p>
+
+          <p>
+            Quiero contarte que nuestras noches son mi parte favorita del día. Que sé que no te gustan las llamadas, y que aun así te quedas despierta hasta que yo me duermo. Que eso, para mí, vale más que mil palabras. Que yo me doy cuenta, Camí. Que lo noto, que lo guardo, que lo agradezco. Y que nuestras noches de CODcito y llamada son nuestro momento. El momento en el que el mundo se apaga y solo estamos nosotros dos.
+          </p>
+
+          <p>
+            Quiero contarte que contigo aprendí que el amor no es solo cuando todo está bonito. Que el amor también es cuando discutimos, cuando nos enojamos, cuando nos quedamos callados. Y que aun así, yo sigo aquí. Que sigo eligiéndote. Que sigo queriendo estar del mismo lado que tú. Ya lo vivimos una vez: cuando dejamos de hablar y volvimos. Y volvimos más fuertes. Y eso me enseñó que sin ti no es lo mismo. Que te extraño cuando no estás. Que mi cuerpo te busca.
+          </p>
+
+          <p>
+            Quiero contarte que tengo miedo, a veces. No miedo de ti, sino miedo de no saber cuidarte como mereces. Pero también sé que quiero aprender. Quiero aprender a amarte, a escucharte, a entenderte. Quiero aprender tus lunares, uno por uno, y besarlos. Quiero aprender tus cicatrices, y besarlas también. Quiero aprender lo que te duele para poder ayudarte, y lo que te hace feliz para poder repetirlo. Quiero que me enseñes todo de ti.
+          </p>
+
+          <p>
+            Quiero contarte que tengo un plan. Uno de cinco años, con una casita, contigo. Un sillón en la sala, una película, un libro, lo que sea, tú encima de mí, mi brazo rodeándote, y el mundo entero puede esperar. Quiero viajar contigo, conocer contigo, equivocarme contigo, aprender contigo. Quiero despertarme contigo y dormirme contigo. Quiero construir, ladrillo por ladrillo, algo que sea nuestro. Quiero casarme contigo y llegar hasta viejitos juntos.
+          </p>
+
+          <p>
+            Quiero contarte que me emociona pensar en nuestra primera noche juntos. No la noche de una película, no la noche de una idea. La noche real, en la que estemos abrazados, en la que nos veamos, en la que no haga falta nada más que estar. La noche en la que por fin pueda decirte, mirándote a los ojos, todo lo que hoy te escribo.
+          </p>
+
+          <p>
+            Quiero contarte que no quiero una historia perfecta. Quiero una historia nuestra. Con días bonitos, con días grises, con días en los que no sepamos qué hacer, pero con una cosa clara: que estamos juntos. Que no somos enemigos. Que el problema no es entre nosotros, sino que es algo que enfrentamos los dos.
+          </p>
+
+          <p>
+            Quiero contarte que si algún día me equivoco, me quedo. Que si algún día te equivocas, me quedo. Que si algún día las cosas se ponen difíciles, me quedo. Que no me voy a ir. Que no me voy a cansar. Que no me voy a olvidar de todo lo que hemos construido.
+          </p>
+
+          <p>
+            Quiero contarte, Camí, que te amo. No solo cuando todo está bien. También cuando no lo está. Que te amo por tu risa, por tu carácter, por tu forma de ser. Que te amo por cómo me tratas, por cómo me cuidas, por cómo me eliges todos los días aunque no lo digas con palabras.
+          </p>
+
+          <div class="letter-poem">Te quiero en los días claros,
+te quiero en los días grises,
+te quiero cuando te ríes
+y cuando no quieres hablar.
+Te quiero en cada lunar,
+en cada cicatriz que escondes,
+te quiero cuando me eliges
+y cuando no lo dices.
+Te quiero, Camí, sin prisa,
+te quiero, Camí, sin miedo,
+te quiero con la promesa
+de no dejar de aprender.</div>
+
+          <p>
+            Y quiero contarte, por último, que tengo una promesa para ti. No te prometo que todos nuestros días sean bonitos. Te prometo que, incluso cuando no lo sean, yo voy a seguir aquí. Aprendiendo a amarte. Eligiéndote. Cuidándote. Sin miedo, sin prisa, sin condiciones. Toda la vida, si tú me dejas.
+          </p>
+
+          <p>
+            Y si un día te preguntas si sigo aquí, solo tienes que leer esto otra vez. Y recordar que te amo. Que te elijo. Y que no pienso irme a ningún lado.
+          </p>
+
+          <p class="letter-signature">
+            Con todo mi amor,
+            <br>
+            <strong>José Manuel Navarrete Vázquez</strong>
+            <span class="para">
+              Para ti, Camila Oropeza López.
+              <br>
+              Mi niña. Mi princesa enojona. Mi amor de la vida. Mi corazón.
+            </span>
+          </p>
+
+        </div>
+
+        <nav
+          class="nav-buttons reveal"
+          data-delay="300"
+          aria-label="Navegación"
+        >
+
+          <button class="btn btn-ghost" data-action="back">
+            Atrás
+          </button>
+
+          <button class="btn btn-primary" data-action="next">
+            Continuar
+          </button>
+
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 8: CIERRE
+         ====================================================================== -->
+
+    <section
+      class="scene scene-cierre"
+      id="scene-8"
+      aria-label="Cierre"
+    >
+      <div class="scene-inner">
+
+        <div
+          class="ornament reveal"
+          data-delay="200"
+          aria-hidden="true"
+        ></div>
+
+        <p class="cierre-frase reveal" data-delay="400">
+          No todos los días serán perfectos, pero quiero que sigamos encontrando razones para hacerlos nuestros.
+        </p>
+
+        <p class="cierre-gracias reveal" data-delay="900">
+          Gracias por ser parte de mi vida, Camí.
+        </p>
+
+        <p class="cierre-nota reveal" data-delay="1300">
+          Hay muchas cosas que todavía quiero decirte.
+          <br>
+          Esta es solamente una pequeña parte.
+        </p>
+
+        <div class="nav-buttons reveal" data-delay="1700">
+
+          <button class="btn btn-primary" data-action="next">
+            Una última cosa
+          </button>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENA 9: VIDEO MUSICAL
+         ====================================================================== -->
+
+    <section
+      class="scene scene-video"
+      id="scene-9"
+      aria-label="Un video para ti"
+    >
+      <div class="scene-inner">
+
+        <div class="scene-header">
+
+          <span class="small-caps reveal" data-delay="100">
+            Una última cosa
+          </span>
+
+          <h2 class="reveal" data-delay="300">
+            Esto lo hice pensando en ti
+          </h2>
+
+        </div>
+
+        <p class="video-dedicatoria reveal" data-delay="500">
+          No supe cómo decirte todo esto solo con palabras, así que lo puse aquí.
+          Dale play, Camí. Esto es para ti.
+        </p>
+
+        <div class="video-frame reveal" data-delay="700">
+
+          <video
+            id="finalVideo"
+            preload="metadata"
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+            controls
+            aria-label="Video musical dedicado a Camí"
+          >
+            <source src="VIDEO1.mp4" type="video/mp4">
+            Tu navegador no soporta video HTML5.
+          </video>
+
+          <button
+            class="video-play-btn"
+            id="videoPlayBtn"
+            aria-label="Reproducir video"
+          >
+            <span
+              class="video-play-circle"
+              aria-hidden="true"
+            ></span>
+          </button>
+
+        </div>
+
+        <p class="video-hint reveal" data-delay="900">
+          Sube el volumen. Vale la pena.
+        </p>
+
+        <nav
+          class="nav-buttons video-nav"
+          id="videoNav"
+          aria-label="Navegación"
+        >
+
+          <button class="btn btn-ghost" data-action="back">
+            Atrás
+          </button>
+
+          <button class="btn btn-primary" data-action="reset">
+            Volver a leer
+          </button>
+
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL
+       ======================================================================== -->
+
+  <div
+    class="modal"
+    id="modal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <div class="modal-content">
+
+      <button
+        class="modal-close"
+        aria-label="Cerrar"
+        data-close-modal
+      >
+        ×
+      </button>
+
+      <h2 class="modal-title" id="modalTitle"></h2>
+
+      <div class="modal-body"></div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT
+       ======================================================================== -->
+
+  <script>
+
+    /* ======================================================================
+       PARTE 1: DATOS DE LAS CATEGORÍAS
+       ====================================================================== */
+
+    const categories = [
+
+      /* ----------------------------------------------------------------
+         SOBRE A: Lo que admiro de ti
+         ---------------------------------------------------------------- */
+      {
+        id: 'A',
+        title: 'Lo que admiro de ti',
+        subtitle: 'Hay partes de ti que me gustaría que vieras con los mismos ojos con los que yo las veo.',
+        messages: [
+          'Admiro tu risa. Es una de las cosas más hermosas que he escuchado. Cuando estás feliz hablas muchísimo, te ríes demasiado, y yo me quedo callado solo para escucharte. No sé si te has dado cuenta de eso, pero es una de mis cosas favoritas de ti.',
+          'Admiro que seas tú misma. Que no hagas nada por encajar. Que si algo no te gusta, lo digas. Que si no quieres hacer algo, lo digas. No sé cuántas personas pueden hacer eso, pero tú sí. Y eso, para mí, es enorme.',
+          'Admiro que seas un poquito enojona. Lo digo en serio. No lo digo como queja, lo digo porque me gusta. Me gusta esa parte de ti, esa forma de ser, esa autenticidad. Me encanta que seas así, Camí. Y me encanta que conmigo también seas tierna, que puedas ser las dos cosas al mismo tiempo.',
+          'Admiro tus sueños. Esa forma que tienes de tener metas, de querer cosas, de ir por ellas aunque a veces tengas miedo. Porque sí, eres miedosa, y aun así no te quedas quieta. Y yo admiro eso más de lo que te imaginas. Aunque a veces no sé si sueñas, jajaja, sabes que te amo, nunca me canso.',
+          'Admiro que ames las estrellas. Que sueñes con contemplarlas de una manera especial y diferente. Que tengas esa sensibilidad, esa forma de soñar. Me encantaría ser yo quien esté a tu lado el día que las veas como siempre has querido, Camí. Mi corazón. Quiero estar ahí contigo.',
+          'Admiro tu manera de pintar, de leer cuando te da por ahí, de escuchar música, de hacer las cosas a tu manera. Me encantaría que sigas leyendo. Me encantaría que sigas pintando. Me encantaría que sigas siendo tú, con tus canciones y tus silencios.',
+          'Admiro que seas diferente. Que no seas una más. Que tengas carácter, que seas firme, que puedas pelearle a la calle si hace falta. Y que aun así, conmigo, seas tan dulce. Admiro esa mezcla tuya. Es una de las cosas que me tiene más enamorado.'
+        ]
+      },
+
+      /* ----------------------------------------------------------------
+         SOBRE B: Las cosas que haces sin darte cuenta
+         ---------------------------------------------------------------- */
+      {
+        id: 'B',
+        title: 'Las cosas que haces sin darte cuenta',
+        subtitle: 'Los pequeños gestos que quizá consideras cotidianos, pero que para mí tienen un significado enorme.',
+        messages: [
+          'No te gustan las llamadas. Lo sé. Y aun así, cada noche te quedas en la llamada hasta que yo me duermo. Después cuelgas. Y yo, aunque ya no esté despierto, sé que estuviste ahí. No sabes cuánto valoro eso. Es uno de esos gestos que quizá para ti sean pequeños, pero para mí tienen un significado enorme.',
+          'Me avisas dónde estás, qué vas a hacer, con quién. No es tu obligación, lo sé. Pero lo haces. Y eso me dice que piensas en mí antes de hacer las cosas. No sabes lo importante que es eso para mí.',
+          'Me llamas «José Manuel». Y me haces sentir regañado, jajaja. Pero me gusta. Me gusta que me digas así, porque suena a ti. Suena a que me conoces, a que hay confianza, a que soy tuyo y tú eres mía. Y también me dices «corazón» a veces, y me derrites. No sé qué tienes con esas dos palabras, pero me puedes.',
+          'Cuando estás triste te quedas callada. Hablas poquito. Te pones pensativa. Y a veces no me dices lo que piensas y tengo que preguntarte. Y aunque a veces me gustaría que me lo dijeras sin que pregunte, también me gusta que me dejes entrar. Me gusta que me dejes estar. Me gusta que confíes en mí incluso cuando no sabes cómo decirlo.',
+          'Nuestras noches de CODcito y llamada son mi parte favorita del día. No sé si para ti sea igual, pero para mí sí. Es nuestro momento. El momento en el que el mundo se apaga y solo estamos nosotros dos. Y aunque a veces yo diga que tú me acosaste, la verdad es que yo sabía que me gustabas mucho antes. Pero me gusta decirlo así. Me gusta que sea nuestro. Que gai.',
+          'La primera vez que me dijiste que me querías. La primera vez que me dijiste que me amabas. No sabes lo que significó para mí. Tal vez para ti fue un momento, pero para mí fue todo. Me acuerdo perfectamente. Y cada vez que lo recuerdo, me dan ganas de decirte que yo también. Que te quiero. Que te amo. Que eres mi niña.'
+        ]
+      },
+
+      /* ----------------------------------------------------------------
+         SOBRE C: Lo que provocas en mí
+         ---------------------------------------------------------------- */
+      {
+        id: 'C',
+        title: 'Lo que provocas en mí',
+        subtitle: 'Cómo cambia mi día, cómo me siento cuando hablamos y lo que significa tenerte en mi vida.',
+        messages: [
+          'Antes de ti yo tenía el corazón en silencio. Había aprendido a sentir poco, a no esperar mucho. Y un día llegaste tú, y mi cuerpo lo supo antes que yo. Sentí una ráfaga de emociones que no sabía que podía sentir. Mi pecho lo sabía. Yo lo sabía. Y desde ese día supe que quería estar contigo. Y no me he equivocado.',
+          'Mis días son bastante monótonos. Hago lo mismo casi siempre. Pero desde que estás tú, hay algo distinto. Saber que alguien espera un mensaje mío, que alguien piensa en mí, que alguien me elige, hace que mis días sean más alegres. No sé cómo explicarlo, pero es así. Tú haces que lo cotidiano sea especial.',
+          'Me gusta saber de ti. A veces reviso mi teléfono esperando un mensaje tuyo, sin presión, sin exigirte nada. Solo esperando. Porque me gusta saber cómo estás, qué piensas, cómo te sientes. Y cuando llega, aunque sea un «hola» o una foto de algo que te gustó, el día me cambia. Y quiero que sepas que no te estoy exigiendo atención. Solo quiero que sepas que te pienso. Que te espero. Que me importas.',
+          'Cuando me despierto, lo primero que pienso es en ti. En tu último acto de amor de la noche anterior. En que, aunque no me digas que me amas, tus acciones me lo dicen. Y eso me basta. Me basta y me sobra. Porque tú no necesitas decirlo para que yo lo sienta.',
+          'Me das tranquilidad. Paz. Tiempo. Amor. Energía. No puedo decir que me des algo que nadie más me haya dado, pero sí puedo decir que me lo das de una manera que nadie más me lo había dado. Y eso lo valoro muchísimo. Contigo aprendí que querer a alguien no es solo sentir bonito; también es querer entender. Y a ti me dan ganas de entenderte. Siempre.',
+          'Quiero hacerte sentir querida, comprendida, acompañada. No sé si lo logro siempre, pero es lo que intento. Cada día. Porque tú mereces sentirte así. Y aunque estamos a distancia, quiero que sepas que no estás sola. Que me tienes. Que estoy aquí, del otro lado del teléfono, esperando un mensaje tuyo, pensando en ti.'
+        ]
+      },
+
+      /* ----------------------------------------------------------------
+         SOBRE D: Lo que me encanta de nosotros
+         ---------------------------------------------------------------- */
+      {
+        id: 'D',
+        title: 'Lo que me encanta de nosotros',
+        subtitle: 'Nuestra complicidad, las conversaciones, las bromas, las costumbres y los momentos compartidos.',
+        messages: [
+          'Nos conocimos jugando CODcito. Y desde entonces no hemos parado. Bueno, paramos un tiempo, pero volvimos. Y volvimos más fuertes. Y eso es algo que me encanta de nosotros: que podemos parar, pero siempre volvemos. Que elegimos volver.',
+          'Nuestro chiste de que tú me acosaste. Jajaja. La verdad es que yo sabía que me gustabas mucho antes, pero me gusta decirlo así. Me gusta que sea nuestro. Me gusta que sea un chiste que solo nosotros entendemos. Y me encanta que, aunque digamos que tú me acosaste, la realidad es que yo fui el que se quedó mirándote desde el primer día.',
+          'Hemos hablado de cosas fuertes. De las que no se hablan al principio. De las que asustan. Y hemos decidido pelear juntos. Quedarnos juntos. Buscar la manera de que funcione. Y eso, para mí, es lo más bonito que tenemos. Porque no es solo amor: es decisión. Y tú y yo decidimos quedarnos.',
+          'Aunque estamos a distancia, siento que esto es real. Y quiero que sepas que respeto tus tiempos, tus ocupaciones, tus responsabilidades. No quiero presionarte ni exigirte nada. Quiero que lo nuestro crezca a su ritmo, con calma. Porque lo que quiero construir contigo no tiene prisa. Quiero que dure.',
+          'Me encanta que seamos tan compatibles. A veces tan iguales, a veces tan diferentes. Pensamos igual en muchas cosas, y en otras vemos las cosas de manera diferente. Y aun así, nos entendemos. Nos elegimos. Nos queremos. Me gusta tu carácter, tu forma de ser, que seas enojona, berrinchuda, que seas firme en tus decisiones. Me gusta todo de ti. Y me gusta que conmigo seas tan dulce. Y que yo contigo también.'
+        ]
+      },
+
+      /* ----------------------------------------------------------------
+         SOBRE E: Lo que todavía quiero descubrir contigo
+         ---------------------------------------------------------------- */
+      {
+        id: 'E',
+        title: 'Lo que todavía quiero descubrir contigo',
+        subtitle: 'Las experiencias que quiero vivir, los momentos que deseo compartir y todo lo que nos falta por conocer.',
+        messages: [
+          'Quiero conocer cómo ves el mundo. Tus pensamientos, tus sentimientos, tus gustos. Esa manera tuya de ver la vida que me tiene tan enamorado. Quiero saber qué piensas cuando estás callada. Qué sientes cuando te ríes. Qué te pasa por la cabeza cuando no me dices nada y te quedas pensativa. Quiero conocerte cada día un poco más. No solo la versión que muestras, sino también la que guardas.',
+          'Quiero conocer todos tus lunares. Uno por uno. Besarlos. Quiero saber dónde están, cómo son, de qué tamaño. Quiero conocer tu cuerpo como se conoce un mapa. Y quiero recorrerlo entero. Y quiero que tú conozcas el mío.',
+          'Quiero conocer tus cicatrices del alma. Las que te duelen. Las que te marcaron. Quiero saber qué te pasó, y quiero besarlas. Quiero curarlas con todo lo que tengo. Quiero que sepas que no estás sola. Que me tienes. Que estoy aquí.',
+          'Tengo un plan de cinco años. Uno con una casita, contigo. Un sillón en la sala. Tú encima de mí. Una película, un libro, lo que sea. Y yo con mi brazo rodeándote. Y el mundo entero puede esperar. Ese es mi sueño. Y es un sueño que quiero construir contigo.',
+          'Quiero viajar contigo. A muchos lados. Conocer lugares, conocer gente, conocer comidas. Quiero que el mundo sea nuestro. Quiero que cada lugar que conozca tenga un pedacito de ti. Y quiero que cada lugar que conozcas tenga un pedacito de mí.',
+          'Quiero, sobre todo, estar contigo el día que veas las estrellas como siempre has soñado. Quiero ser quien esté a tu lado en ese momento. Quiero contemplarlas contigo, en silencio, sin prisa, con el cielo entero sobre nosotros. Porque si hay algo que quiero compartir contigo, Camí, es eso. Ese sueño tuyo. Y quiero que sepas que, cuando llegue ese día, yo voy a estar ahí. Contigo. Mirando las estrellas.',
+          'Me emociona pensar en nuestra primera noche juntos. No la noche de una película, no la noche de una idea. La noche real. En la que estemos abrazados, en la que nos veamos, en la que no haga falta nada más que estar. La noche en la que por fin pueda decirte, mirándote a los ojos, todo lo que hoy te escribo. Y quiero que sea pronto.'
+        ]
+      },
+
+      /* ----------------------------------------------------------------
+         SOBRE F: Algo que quiero que nunca olvides
+         ---------------------------------------------------------------- */
+      {
+        id: 'F',
+        title: 'Algo que quiero que nunca olvides',
+        subtitle: 'Pensamientos más profundos sobre nuestro amor, el compromiso y el futuro que quiero contigo.',
+        messages: [
+          'Quiero que nunca olvides que, a pesar de todo, siempre te voy a amar. Que nunca me voy a cansar de ti. Que nunca te voy a dejar atrás. Que siempre vas a estar presente en mi vida. Aunque el día sea gris, aunque estemos enojados, aunque no sepamos qué hacer. Siempre.',
+          'Quiero que nunca olvides que la distancia no cambia lo que siento. Que aunque a veces no pueda estar a tu lado, estoy pensando en ti. Que aunque no te escriba, te estoy pensando. Que aunque no te llame, te estoy esperando. Que no estoy con prisa. Que lo nuestro es real. Y que quiero hacerlo bien.',
+          'Quiero que nunca olvides que no quiero presionarte. No quiero exigirte atención. No quiero que sientas que me debes algo. Quiero que sepas que, si un día estás ocupada, si no puedes hablar, si necesitas tu espacio, está bien. Yo voy a estar aquí. Siempre. Sin condiciones.',
+          'Quiero que nunca olvides que, incluso cuando estemos enojados, yo voy a estar ahí. Para escucharte. Para hablar. Para lo que necesites. Siempre. Siempre presente. Ese es mi objetivo. Siempre presente. Siempre.',
+          'Quiero que nunca olvides que lo mío es recíproco. Que si tú sientes algo por mí, yo lo voy a sentir el doble. Que si tú me amas, yo te voy a amar toda la vida. Que si tú me eliges, yo te voy a elegir a ti. Todos los días. Sin dudarlo.',
+          'Quiero que nunca olvides que no quiero una historia perfecta. Quiero una historia nuestra. Con días bonitos, con días grises, con días en los que no sepamos qué hacer, pero con una cosa clara: que estamos juntos. Que no somos enemigos. Que el problema no es entre nosotros, sino que es algo que enfrentamos los dos. Y que yo, mientras esté contigo, voy a estar del mismo lado que tú. Siempre. Camí, mi corazón.'
+        ]
+      }
+
+    ];
+
+    /* ======================================================================
+       PARTE 2: ESTADO GLOBAL
+       ====================================================================== */
+
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const progressFill = document.getElementById('progressFill');
+    let currentScene = 0;
+
+    /* ======================================================================
+       PARTE 3: MÚSICA
+       ====================================================================== */
+
+    const songs = {
+      1: document.getElementById('song1'),
+      2: document.getElementById('song2'),
+      3: document.getElementById('song3')
+    };
+
+    const musicBtn = document.getElementById('musicBtn');
+    const sceneSongMap = [1, 1, 1, 1, 1, 2, 2, 3, 3, null];
+
+    let activeSongId = null;
+    let musicStarted = false;
+    let musicUserPaused = false;
+
+    Object.values(songs).forEach(audio => {
+      if (audio) {
+        audio.volume = 0.28;
+        audio.load();
+      }
+    });
+
+    function playSong(song) {
+      const promise = song.play();
+      if (promise !== undefined) {
+        promise
+          .then(() => {
+            musicBtn.classList.add('playing');
+            musicBtn.classList.add('available');
+            musicBtn.setAttribute('aria-pressed', 'true');
+          })
+          .catch(() => {
+            musicBtn.classList.remove('playing');
+          });
+      }
+    }
+
+    function setSong(songId) {
+      if (songId === activeSongId) return;
+
+      if (activeSongId && songs[activeSongId]) {
+        songs[activeSongId].pause();
+      }
+
+      activeSongId = songId;
+
+      if (songId === null) {
+        musicBtn.classList.remove('playing');
+        musicBtn.setAttribute('aria-pressed', 'false');
+        return;
+      }
+
+      const song = songs[songId];
+      if (!song) return;
+
+      if (musicStarted && !musicUserPaused) {
+        playSong(song);
+      } else {
+        musicBtn.classList.remove('playing');
+        musicBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (activeSongId === null) {
+        activeSongId = 1;
+        musicStarted = true;
+        musicUserPaused = false;
+        playSong(songs[1]);
+        return;
+      }
+
+      const song = songs[activeSongId];
+      if (!song) return;
+
+      if (song.paused) {
+        musicUserPaused = false;
+        musicStarted = true;
+        playSong(song);
+      } else {
+        musicUserPaused = true;
+        song.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    /* ======================================================================
+       PARTE 4: OBSERVADORES
+       ====================================================================== */
+
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.classList.contains('visible')) {
+            const delay = parseInt(entry.target.dataset.delay || '0', 10);
+            setTimeout(() => entry.target.classList.add('visible'), delay);
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    const typeObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.dataset.typed) {
+            entry.target.dataset.typed = 'true';
+            typeText(entry.target);
+            typeObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    function typeText(el) {
+      const text = el.dataset.text || el.textContent || '';
+      const speed = parseInt(el.dataset.speed || '30', 10);
+      el.textContent = '';
+      el.classList.add('typing');
+      let i = 0;
+      const timer = setInterval(() => {
+        el.textContent += text[i];
+        i++;
+        if (i >= text.length) {
+          clearInterval(timer);
+          el.classList.remove('typing');
+        }
+      }, speed);
+    }
+
+    /* ======================================================================
+       PARTE 5: SOBRES
+       ====================================================================== */
+
+    function renderEnvelopes() {
+      const grid = document.getElementById('envelopesGrid');
+      if (!grid || grid.children.length) return;
+
+      categories.forEach((cat, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'envelope reveal';
+        btn.dataset.delay = String(i * 100);
+        btn.setAttribute('aria-label', `Abrir sobre: ${cat.title}`);
+        btn.innerHTML = `
+          <span class="envelope-seal" aria-hidden="true">${cat.id}</span>
+          <span class="envelope-title">${cat.title}</span>
+          <span class="envelope-hint">Toca para abrir</span>
+        `;
+        btn.addEventListener('click', () => openModal(cat));
+        grid.appendChild(btn);
+        revealObserver.observe(btn);
+      });
+    }
+
+    /* ======================================================================
+       PARTE 6: MODAL
+       ====================================================================== */
+
+    const modal = document.getElementById('modal');
+    const modalTitle = modal.querySelector('.modal-title');
+    const modalBody = modal.querySelector('.modal-body');
+    let lastFocused = null;
+
+    function openModal(category) {
+      lastFocused = document.activeElement;
+      modalTitle.textContent = category.title;
+      modalBody.innerHTML = '';
+
+      const subtitle = document.createElement('p');
+      subtitle.className = 'modal-subtitle';
+      subtitle.textContent = category.subtitle;
+      modalBody.appendChild(subtitle);
+
+      category.messages.forEach((msg, i) => {
+        const p = document.createElement('p');
+        p.className = 'modal-message';
+        p.style.animationDelay = 0.15 + i * 0.08 + 's';
+        p.textContent = msg;
+        modalBody.appendChild(p);
+      });
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      modal.querySelector('.modal-close').focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+    }
+
+    modal.addEventListener('click', e => {
+      if (e.target.hasAttribute('data-close-modal')) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    modal.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const focusables = modal.querySelectorAll(
+        'button, [href], input, [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    /* ======================================================================
+       PARTE 7: VIDEO
+       ====================================================================== */
+
+    const finalVideo = document.getElementById('finalVideo');
+    const videoPlayBtn = document.getElementById('videoPlayBtn');
+    const videoNav = document.getElementById('videoNav');
+    let musicWasPlayingBeforeVideo = false;
+
+    function onVideoPlay() {
+      if (videoPlayBtn) videoPlayBtn.classList.add('hidden');
+      if (activeSongId && songs[activeSongId] && !songs[activeSongId].paused) {
+        musicWasPlayingBeforeVideo = true;
+        songs[activeSongId].pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    function onVideoEnded() {
+      if (videoNav) videoNav.classList.add('visible');
+      if (
+        musicWasPlayingBeforeVideo &&
+        activeSongId &&
+        songs[activeSongId] &&
+        !musicUserPaused
+      ) {
+        playSong(songs[activeSongId]);
+      }
+      musicWasPlayingBeforeVideo = false;
+    }
+
+    if (videoPlayBtn && finalVideo) {
+      videoPlayBtn.addEventListener('click', () => {
+        finalVideo.play().catch(() => {});
+      });
+      finalVideo.addEventListener('play', onVideoPlay);
+      finalVideo.addEventListener('ended', onVideoEnded);
+    }
+
+    /* ======================================================================
+       PARTE 8: NAVEGACIÓN
+       ====================================================================== */
+
+    function goToScene(index) {
+      if (index < 0 || index >= scenes.length) return;
+
+      scenes.forEach((s, i) => s.classList.toggle('active', i === index));
+      currentScene = index;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      updateProgress(index);
+      setSong(sceneSongMap[index] ?? null);
+
+      const activeScene = scenes[index];
+
+      setTimeout(() => {
+        activeScene.querySelectorAll('.reveal').forEach(el => {
+          if (!el.classList.contains('visible')) {
+            revealObserver.observe(el);
+          }
+        });
+
+        activeScene.querySelectorAll('.typewriter').forEach(el => {
+          if (!el.dataset.typed) {
+            typeObserver.observe(el);
+          }
+        });
+
+        if (activeScene.id === 'scene-5') {
+          createRain();
+        }
+      }, 60);
+    }
+
+    function updateProgress(index) {
+      const pct = ((index + 1) / scenes.length) * 100;
+      progressFill.style.width = pct + '%';
+    }
+
+    function resetExperience() {
+      if (finalVideo) {
+        finalVideo.pause();
+        finalVideo.currentTime = 0;
+      }
+
+      if (videoPlayBtn) videoPlayBtn.classList.remove('hidden');
+      if (videoNav) videoNav.classList.remove('visible');
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        el.classList.remove('visible');
+        revealObserver.unobserve(el);
+      });
+
+      document.querySelectorAll('.typewriter').forEach(el => {
+        el.dataset.typed = '';
+        el.textContent = el.dataset.text || '';
+        el.classList.remove('typing');
+        typeObserver.unobserve(el);
+      });
+
+      goToScene(0);
+    }
+
+    /* ======================================================================
+       PARTE 9: LLUVIA
+       ====================================================================== */
+
+    function createRain() {
+      const container = document.querySelector('.rain-container');
+      if (!container || container.children.length > 0) return;
+
+      const total = window.innerWidth < 600 ? 30 : 55;
+
+      for (let i = 0; i < total; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'rain-drop';
+        drop.style.left = Math.random() * 100 + '%';
+        drop.style.animationDuration = (0.7 + Math.random() * 1.1).toFixed(2) + 's';
+        drop.style.animationDelay = (Math.random() * 6).toFixed(2) + 's';
+        drop.style.opacity = (0.25 + Math.random() * 0.55).toFixed(2);
+        container.appendChild(drop);
+      }
+    }
+
+    /* ======================================================================
+       PARTE 10: EVENTOS GLOBALES
+       ====================================================================== */
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+
+      if (action === 'next') {
+        if (!musicStarted) {
+          musicStarted = true;
+          musicUserPaused = false;
+          activeSongId = 1;
+          playSong(songs[1]);
+          musicBtn.classList.add('available');
+        }
+        goToScene(currentScene + 1);
+      }
+
+      if (action === 'back') {
+        goToScene(currentScene - 1);
+      }
+
+      if (action === 'reset') {
+        resetExperience();
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (modal.classList.contains('open')) return;
+      if (e.target.matches('input, textarea, select')) return;
+
+      if (e.key === 'ArrowRight' && currentScene < scenes.length - 1) {
+        if (!musicStarted) {
+          musicStarted = true;
+          musicUserPaused = false;
+          activeSongId = 1;
+          playSong(songs[1]);
+          musicBtn.classList.add('available');
+        }
+        goToScene(currentScene + 1);
+      }
+
+      if (e.key === 'ArrowLeft' && currentScene > 0) {
+        goToScene(currentScene - 1);
+      }
+    });
+
+    /* ======================================================================
+       PARTE 11: INICIALIZACIÓN
+       ====================================================================== */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderEnvelopes();
+      updateProgress(0);
+
+      const firstScene = scenes[0];
+
+      firstScene.querySelectorAll('.reveal').forEach(el => {
+        revealObserver.observe(el);
+      });
+
+      firstScene.querySelectorAll('.typewriter').forEach(el => {
+        typeObserver.observe(el);
+      });
+    });
+
+  </script>
+
+</body>
+</html>
