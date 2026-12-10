@@ -1,94 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
-  <!-- ========================================================================
-       META TAGS BÁSICOS
-       ======================================================================== -->
-
+  <!-- ==================================================================
+       META TAGS
+       ================================================================== -->
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-  >
-
-  <meta
-    name="theme-color"
-    content="#F5F0E8"
-  >
-
-  <meta
-    name="description"
-    content="Para Camí. Una experiencia web hecha con todo mi amor."
-  >
-
-  <meta
-    name="format-detection"
-    content="telephone=no"
-  >
-
-  <!-- ========================================================================
-       META TAGS PARA APP WEB EN iOS Y ANDROID
-       ======================================================================== -->
-
-  <meta
-    name="apple-mobile-web-app-capable"
-    content="yes"
-  >
-
-  <meta
-    name="mobile-web-app-capable"
-    content="yes"
-  >
-
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="default"
-  >
-
-  <!-- ========================================================================
-       TÍTULO
-       ======================================================================== -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F0E8">
+  <meta name="description" content="Para Camí. Una experiencia hecha con todo mi amor.">
+  <!-- BUG FIX: privacidad — contenido íntimo no debe indexarse -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="color-scheme" content="light">
   <title>Las cosas que no te digo todos los días</title>
 
-  <!-- ========================================================================
-       FUENTES DE GOOGLE
-       ======================================================================== -->
-
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  >
-
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  >
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- ========================================================================
-       ESTILOS CSS
-       ======================================================================== -->
+  <!-- ==================================================================
+       FUENTES
+       ================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
   <style>
-
-    /* ======================================================================
+    /* ==================================================================
        SECCIÓN 01 — VARIABLES GLOBALES
-       ======================================================================
-       Paleta de colores, tipografías, sombras, transiciones y radios.
-       Cambiar un valor aquí afecta a toda la página.
-       ====================================================================== */
-
+       ================================================================== */
     :root {
-
-      /* Colores base */
+      /* Colores */
       --marfil: #F5F0E8;
       --crema: #EAE0D2;
       --beige: #D6C3AA;
@@ -98,10 +39,12 @@
       --cafe-oscuro: #2F2721;
       --gris: #8B8178;
       --blanco: #FFFDF9;
+      --negro-suave: #1a1613;
 
       /* Tipografías */
       --fuente-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       --fuente-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --fuente-firma: 'Great Vibes', cursive;
 
       /* Sombras */
       --sombra-suave: 0 4px 20px rgba(73, 61, 53, 0.08);
@@ -111,27 +54,18 @@
 
       /* Transiciones */
       --transicion: cubic-bezier(0.4, 0, 0.2, 1);
+      --transicion-suave: cubic-bezier(0.16, 1, 0.3, 1);
 
       /* Radios */
       --radio: 4px;
       --radio-pequeno: 2px;
-
     }
 
-    /* ======================================================================
+    /* ==================================================================
        SECCIÓN 02 — RESET Y ESTILOS BASE
-       ====================================================================== */
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+       ================================================================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -157,28 +91,87 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    ::selection {
-      background: rgba(183, 155, 114, 0.3);
-      color: var(--cafe);
-    }
+    body.loading { overflow: hidden; }
 
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
+    ::selection { background: rgba(183, 155, 114, 0.3); color: var(--cafe); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--marfil); }
+    ::-webkit-scrollbar-thumb { background: var(--beige); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--dorado); }
 
-    ::-webkit-scrollbar-track {
+    /* ==================================================================
+       SECCIÓN 03 — PANTALLA DE CARGA
+       ================================================================== */
+    .loader {
+      position: fixed;
+      inset: 0;
       background: var(--marfil);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 24px;
+      z-index: 9999;
+      transition: opacity 0.8s var(--transicion), visibility 0.8s;
     }
 
-    ::-webkit-scrollbar-thumb {
-      background: var(--beige);
-      border-radius: 4px;
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    /* ======================================================================
-       SECCIÓN 03 — BARRA DE PROGRESO SUPERIOR
-       ====================================================================== */
+    .loader-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--dorado-claro), var(--dorado));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(183, 155, 114, 0.4);
+      animation: loaderPulse 1.6s ease-in-out infinite;
+    }
 
+    .loader-icon::before {
+      content: '♥';
+      color: var(--blanco);
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    @keyframes loaderPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .loader-text {
+      font-family: var(--fuente-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gris);
+      letter-spacing: 0.15em;
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 2px;
+      background: rgba(183, 155, 114, 0.15);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--dorado), var(--beige));
+      transition: width 0.4s var(--transicion);
+      box-shadow: 0 0 8px rgba(183, 155, 114, 0.4);
+    }
+
+    /* ==================================================================
+       SECCIÓN 04 — BARRA DE PROGRESO SUPERIOR
+       ================================================================== */
     .progress-bar {
       position: fixed;
       top: 0;
@@ -198,10 +191,9 @@
       box-shadow: 0 0 10px rgba(183, 155, 114, 0.5);
     }
 
-    /* ======================================================================
-       SECCIÓN 04 — BOTÓN FLOTANTE DE MÚSICA
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 05 — BOTÓN FLOTANTE DE MÚSICA
+       ================================================================== */
     .music-btn {
       position: fixed;
       bottom: calc(22px + env(safe-area-inset-bottom));
@@ -225,45 +217,139 @@
       pointer-events: none;
     }
 
-    .music-btn.available {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .music-btn:hover,
-    .music-btn:focus-visible {
+    .music-btn.available { opacity: 1; pointer-events: auto; }
+    .music-btn:hover, .music-btn:focus-visible {
       transform: scale(1.08);
       border-color: var(--dorado);
       outline: none;
     }
-
-    .music-btn:active {
-      transform: scale(0.95);
-    }
-
+    .music-btn:active { transform: scale(0.95); }
     .music-btn.playing {
       background: var(--cafe);
       color: var(--dorado);
       border-color: var(--cafe);
     }
-
-    .music-btn.playing .music-icon {
-      animation: musicPulse 1.6s ease-in-out infinite;
-    }
+    .music-btn.playing .music-icon { animation: musicPulse 1.6s ease-in-out infinite; }
 
     @keyframes musicPulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.15);
-      }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
     }
 
-    /* ======================================================================
-       SECCIÓN 05 — CONTENEDORES DE ESCENA
-       ====================================================================== */
+    /* ==================================================================
+       SECCIÓN 06 — BOTONES FLOTANTES ADICIONALES
+       ================================================================== */
+    .float-actions {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 300;
+    }
 
+    .float-action {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--blanco);
+      border: 1px solid rgba(183, 155, 114, 0.35);
+      color: var(--gris);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s var(--transicion);
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .float-action:hover, .float-action:focus-visible {
+      color: var(--cafe);
+      border-color: var(--dorado);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .float-action svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==================================================================
+       SECCIÓN 07 — NAVEGACIÓN POR PUNTOS (DOTS)
+       ================================================================== */
+    .dots-nav {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 250;
+      opacity: 0;
+      transition: opacity 0.5s var(--transicion);
+    }
+
+    .dots-nav.visible { opacity: 1; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(183, 155, 114, 0.35);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s var(--transicion);
+      padding: 0;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--cafe);
+      color: var(--blanco);
+      font-family: var(--fuente-sans);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .dot:hover::before, .dot:focus-visible::before { opacity: 1; }
+    .dot:hover, .dot:focus-visible {
+      background: var(--dorado);
+      transform: scale(1.3);
+      outline: none;
+    }
+    .dot.active {
+      background: var(--cafe);
+      transform: scale(1.4);
+      box-shadow: 0 0 10px rgba(73, 61, 53, 0.4);
+    }
+    .dot.visited { background: var(--dorado); }
+
+    /* ==================================================================
+       SECCIÓN 08 — CONTENEDORES DE ESCENA
+       ================================================================== */
     .scene {
       display: none;
       min-height: 100vh;
@@ -289,26 +375,17 @@
     }
 
     @keyframes sceneIn {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ======================================================================
-       SECCIÓN 06 — ANIMACIÓN REVEAL
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 09 — ANIMACIÓN REVEAL
+       ================================================================== */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
-      transition:
-        opacity 1s var(--transicion),
-        transform 1s var(--transicion);
+      transition: opacity 1s var(--transicion), transform 1s var(--transicion);
     }
 
     .reveal.visible {
@@ -316,14 +393,10 @@
       transform: translateY(0);
     }
 
-    /* ======================================================================
-       SECCIÓN 07 — TIPOGRAFÍA GENERAL Y ORNAMENTOS
-       ====================================================================== */
-
-    h1,
-    h2,
-    h3,
-    h4 {
+    /* ==================================================================
+       SECCIÓN 10 — TIPOGRAFÍA GENERAL
+       ================================================================== */
+    h1, h2, h3, h4 {
       font-family: var(--fuente-serif);
       font-weight: 400;
       line-height: 1.2;
@@ -346,8 +419,7 @@
       position: relative;
     }
 
-    .ornament::before,
-    .ornament::after {
+    .ornament::before, .ornament::after {
       content: '';
       position: absolute;
       top: 50%;
@@ -358,18 +430,12 @@
       transform: translateY(-50%);
     }
 
-    .ornament::before {
-      left: -10px;
-    }
+    .ornament::before { left: -10px; }
+    .ornament::after { right: -10px; }
 
-    .ornament::after {
-      right: -10px;
-    }
-
-    /* ======================================================================
-       SECCIÓN 08 — BOTONES
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 11 — BOTONES
+       ================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -390,20 +456,10 @@
       text-decoration: none;
     }
 
-    .btn:focus-visible {
-      outline: 2px solid var(--dorado);
-      outline-offset: 4px;
-    }
+    .btn:focus-visible { outline: 2px solid var(--dorado); outline-offset: 4px; }
+    .btn:active { transform: translateY(0) scale(0.98); }
 
-    .btn:active {
-      transform: translateY(0) scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--cafe);
-      color: var(--blanco);
-    }
-
+    .btn-primary { background: var(--cafe); color: var(--blanco); }
     .btn-primary:hover {
       background: var(--dorado);
       transform: translateY(-2px);
@@ -432,10 +488,9 @@
       align-items: center;
     }
 
-    /* ======================================================================
-       SECCIÓN 09 — ESCENA 0: PANTALLA DE INICIO
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 12 — ESCENA 0: PANTALLA DE INICIO
+       ================================================================== */
     .scene-start .scene-inner {
       max-width: 640px;
       gap: 40px;
@@ -465,18 +520,10 @@
     }
 
     @keyframes heartbeat {
-      0%, 100% {
-        transform: scale(1);
-      }
-      25% {
-        transform: scale(1.12);
-      }
-      50% {
-        transform: scale(1);
-      }
-      75% {
-        transform: scale(1.08);
-      }
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.12); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.08); }
     }
 
     .start-title {
@@ -504,6 +551,7 @@
       text-transform: uppercase;
       font-weight: 500;
       margin-top: 8px;
+      text-align: center;
     }
 
     .start-big-btn {
@@ -512,10 +560,9 @@
       letter-spacing: 0.25em;
     }
 
-    /* ======================================================================
-       SECCIÓN 10 — ESCENA 1: DISCULPA
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 13 — ESCENA 1: DISCULPA
+       ================================================================== */
     .scene-disculpa .scene-inner {
       max-width: 680px;
       gap: 36px;
@@ -564,14 +611,10 @@
       text-align: center;
     }
 
-    /* ======================================================================
-       SECCIÓN 11 — ESCENA 2: INTRO
-       ====================================================================== */
-
-    .scene-intro .scene-inner {
-      gap: 48px;
-      text-align: center;
-    }
+    /* ==================================================================
+       SECCIÓN 14 — ESCENA 2: INTRO
+       ================================================================== */
+    .scene-intro .scene-inner { gap: 48px; text-align: center; }
 
     .intro-title {
       font-family: var(--fuente-serif);
@@ -590,10 +633,9 @@
       line-height: 1.85;
     }
 
-    /* ======================================================================
-       SECCIÓN 12 — ESCENA 3: EXPLICACIÓN
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 15 — ESCENA 3: EXPLICACIÓN
+       ================================================================== */
     .explanation {
       max-width: 680px;
       display: flex;
@@ -619,10 +661,9 @@
       font-weight: 500;
     }
 
-    /* ======================================================================
-       SECCIÓN 13 — ESCENA 4: SOBRES
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 16 — HEADERS DE ESCENA
+       ================================================================== */
     .scene-header {
       text-align: center;
       display: flex;
@@ -644,6 +685,9 @@
       max-width: 520px;
     }
 
+    /* ==================================================================
+       SECCIÓN 17 — ESCENA 4: SOBRES
+       ================================================================== */
     .envelopes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -685,20 +729,24 @@
       pointer-events: none;
     }
 
-    .envelope:hover,
-    .envelope:focus-visible {
+    .envelope:hover, .envelope:focus-visible {
       transform: translateY(-4px);
       box-shadow: var(--sombra-media);
       border-color: var(--dorado);
       outline: none;
     }
 
-    .envelope:hover::before {
-      transform: translateY(-6px);
+    .envelope:hover::before { transform: translateY(-6px); }
+    .envelope:active { transform: translateY(-2px) scale(0.99); }
+
+    .envelope.read {
+      border-color: var(--dorado);
+      box-shadow: 0 4px 16px rgba(183, 155, 114, 0.2);
     }
 
-    .envelope:active {
-      transform: translateY(-2px) scale(0.99);
+    .envelope.read .envelope-hint {
+      color: var(--cafe);
+      opacity: 0.6;
     }
 
     .envelope-seal {
@@ -736,12 +784,40 @@
       margin-top: auto;
       position: relative;
       z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* ======================================================================
-       SECCIÓN 14 — MODAL DE SOBRES
-       ====================================================================== */
+    .envelope-hint .read-mark {
+      display: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dorado);
+    }
 
+    .envelope.read .read-mark { display: inline-block; }
+
+    .envelopes-counter {
+      font-family: var(--fuente-sans);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gris);
+      font-weight: 500;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .envelopes-counter strong {
+      color: var(--dorado);
+      font-weight: 600;
+    }
+
+    /* ==================================================================
+       SECCIÓN 18 — MODAL
+       ================================================================== */
     .modal {
       position: fixed;
       inset: 0;
@@ -752,9 +828,7 @@
       padding: 24px;
     }
 
-    .modal.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
 
     .modal-backdrop {
       position: absolute;
@@ -766,12 +840,8 @@
     }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .modal-content {
@@ -790,14 +860,8 @@
     }
 
     @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(40px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(40px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-close {
@@ -818,13 +882,29 @@
       align-items: center;
       justify-content: center;
       -webkit-tap-highlight-color: transparent;
+      z-index: 2;
     }
 
-    .modal-close:hover,
-    .modal-close:focus-visible {
+    .modal-close:hover, .modal-close:focus-visible {
       background: var(--crema);
       border-color: var(--dorado);
       outline: none;
+    }
+
+    .modal-progress {
+      position: sticky;
+      top: 0;
+      height: 2px;
+      background: rgba(183, 155, 114, 0.15);
+      margin: 0 -48px 24px -48px;
+      z-index: 1;
+    }
+
+    .modal-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--dorado);
+      transition: width 0.15s linear;
     }
 
     .modal-title {
@@ -860,39 +940,29 @@
     }
 
     @keyframes messageIn {
-      from {
-        opacity: 0;
-        transform: translateX(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
-    /* ======================================================================
-       SECCIÓN 15 — ESCENA 5: DÍAS GRISES
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 19 — ESCENA 5: DÍAS DIFÍCILES
+       ================================================================== */
     .scene-gris {
       background: linear-gradient(180deg, #2a241f 0%, #1e1a16 100%);
       color: var(--crema);
       overflow: hidden;
     }
 
+    /* BUG FIX: z-index para que la lluvia y el gradiente no tapen los headers */
     .scene-gris .scene-inner {
       max-width: 720px;
       gap: 32px;
+      position: relative;
+      z-index: 1;
     }
 
-    .scene-gris h2,
-    .scene-gris h3 {
-      color: var(--crema);
-    }
-
-    .scene-gris .scene-header p {
-      color: rgba(234, 224, 210, 0.7);
-    }
+    .scene-gris h2, .scene-gris h3 { color: var(--crema); }
+    .scene-gris .scene-header p { color: rgba(234, 224, 210, 0.7); }
 
     .scene-gris::before {
       content: '';
@@ -900,6 +970,7 @@
       inset: 0;
       background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(183, 155, 114, 0.14) 0%, transparent 70%);
       pointer-events: none;
+      z-index: 0;
     }
 
     .rain-container {
@@ -920,12 +991,8 @@
     }
 
     @keyframes rainFall {
-      from {
-        transform: translateY(-60px);
-      }
-      to {
-        transform: translateY(100vh);
-      }
+      from { transform: translateY(-60px); }
+      to { transform: translateY(100vh); }
     }
 
     .thought-card {
@@ -956,90 +1023,73 @@
       color: #3a322c;
     }
 
-    .thought-card p + p {
-      margin-top: 14px;
-    }
+    .thought-card p + p { margin-top: 14px; }
 
-    .final-quote {
-      font-family: var(--fuente-serif);
-      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
-      font-style: italic;
-      color: var(--dorado);
-      text-align: center;
-      line-height: 1.4;
-      padding: 24px 0;
-      position: relative;
-      z-index: 2;
-      max-width: 620px;
-    }
-
-    .typewriter.typing::after {
-      content: '▍';
-      color: var(--dorado);
-      animation: blink 0.9s steps(1) infinite;
-      font-style: normal;
-    }
-
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    /* ======================================================================
-       SECCIÓN 16 — ESCENA 6: CONSTRUIR
-       ====================================================================== */
-
-    .build-list {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-      width: 100%;
-      max-width: 680px;
+    .thought-card p.thought-emphasis {
       margin-top: 16px;
-    }
-
-    .build-item {
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .build-number {
-      font-family: var(--fuente-serif);
-      font-size: 1.6rem;
-      font-weight: 500;
+      padding-top: 16px;
+      border-top: 1px solid rgba(183, 155, 114, 0.3);
+      font-style: italic;
       color: var(--dorado);
-      line-height: 1;
-      padding-top: 8px;
-      border-top: 1px solid rgba(183, 155, 114, 0.4);
+      font-weight: 500;
     }
 
-    .build-item p {
+    /* ==================================================================
+       SECCIÓN 20 — ESCENA 6: FUTURO
+       ================================================================== */
+    .story-block {
+      background: var(--blanco);
+      border: 1px solid rgba(183, 155, 114, 0.25);
+      border-radius: var(--radio);
+      padding: 36px 40px;
+      box-shadow: var(--sombra-suave);
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .story-block h3 {
       font-family: var(--fuente-serif);
-      font-size: 1.1rem;
-      line-height: 1.85;
-      color: var(--cafe);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--dorado);
+      margin-bottom: 18px;
+      font-weight: 500;
     }
 
-    .build-closing {
+    .story-block p {
+      font-family: var(--fuente-serif);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--cafe);
+      margin-bottom: 14px;
+    }
+
+    .story-block p:last-child { margin-bottom: 0; }
+
+    .story-block p.story-emphasis {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(183, 155, 114, 0.3);
+      font-style: italic;
+      color: var(--dorado);
+      font-weight: 500;
+    }
+
+    .scene-emphasis {
       font-family: var(--fuente-serif);
       font-style: italic;
-      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-      color: var(--cafe);
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      color: var(--dorado);
       text-align: center;
-      max-width: 640px;
-      line-height: 1.5;
-      margin-top: 24px;
-      padding-top: 32px;
+      line-height: 1.55;
+      max-width: 620px;
+      padding: 24px 0;
       border-top: 1px solid rgba(183, 155, 114, 0.3);
     }
 
-    /* ======================================================================
-       SECCIÓN 17 — ESCENA 7: CARTA FINAL
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 21 — CARTAS
+       ================================================================== */
     .letter-paper {
       background: var(--blanco);
       width: 100%;
@@ -1067,6 +1117,17 @@
       margin-bottom: 28px;
     }
 
+    .letter-note {
+      font-family: var(--fuente-sans);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      font-weight: 500;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
     .letter-paper p {
       font-family: var(--fuente-serif);
       font-size: 1.05rem;
@@ -1077,21 +1138,60 @@
       hyphens: auto;
     }
 
-    .letter-poem {
+    .letter-paper p.letter-strong {
+      color: var(--dorado);
+      font-weight: 500;
+    }
+
+    .letter-subtitle {
+      font-family: var(--fuente-serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--dorado);
+      font-weight: 500;
+      margin: 32px 0 16px 0;
+      line-height: 1.3;
+    }
+
+    .letter-subtitle:first-of-type { margin-top: 24px; }
+
+    /* ==================================================================
+       SECCIÓN 22 — POEMA
+       ================================================================== */
+    .poem-container {
+      margin: 40px auto;
+      padding: 32px 0;
+      border-top: 1px solid rgba(183, 155, 114, 0.3);
+      border-bottom: 1px solid rgba(183, 155, 114, 0.3);
+      max-width: 520px;
+    }
+
+    .poem-title {
+      font-family: var(--fuente-serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--dorado);
+      text-align: center;
+      margin-bottom: 24px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+    }
+
+    .poem-stanza {
       font-family: var(--fuente-serif);
       font-style: italic;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       line-height: 1.9;
       color: var(--cafe);
       text-align: center;
-      margin: 32px auto;
-      padding: 24px 0;
-      border-top: 1px solid rgba(183, 155, 114, 0.3);
-      border-bottom: 1px solid rgba(183, 155, 114, 0.3);
-      max-width: 460px;
-      white-space: pre-line;
+      margin-bottom: 24px;
     }
 
+    .poem-stanza:last-child { margin-bottom: 0; }
+
+    /* ==================================================================
+       SECCIÓN 23 — FIRMA
+       ================================================================== */
     .letter-signature {
       font-family: var(--fuente-serif);
       font-style: italic;
@@ -1099,7 +1199,7 @@
       color: var(--cafe);
       margin-top: 32px;
       text-align: right;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     .letter-signature strong {
@@ -1109,17 +1209,20 @@
       letter-spacing: 0.05em;
     }
 
-    .letter-signature .para {
-      display: block;
-      margin-top: 8px;
-      font-size: 0.95rem;
-      color: var(--gris);
+    .signature-handwritten {
+      font-family: var(--fuente-firma);
+      font-size: 2rem;
+      color: var(--dorado);
+      display: inline-block;
+      opacity: 0;
+      transition: opacity 1.5s var(--transicion);
     }
 
-    /* ======================================================================
-       SECCIÓN 18 — ESCENA 8: CIERRE
-       ====================================================================== */
+    .signature-handwritten.visible { opacity: 1; }
 
+    /* ==================================================================
+       SECCIÓN 24 — ESCENA 9: CIERRE
+       ================================================================== */
     .scene-cierre .scene-inner {
       text-align: center;
       gap: 32px;
@@ -1151,10 +1254,9 @@
       border-top: 1px solid rgba(183, 155, 114, 0.25);
     }
 
-    /* ======================================================================
-       SECCIÓN 19 — ESCENA 9: VIDEO
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 25 — ESCENA 10: VIDEO
+       ================================================================== */
     .scene-video .scene-inner {
       max-width: 760px;
       gap: 32px;
@@ -1177,7 +1279,7 @@
     .video-frame {
       position: relative;
       width: 100%;
-      background: #1a1613;
+      background: var(--negro-suave);
       border-radius: var(--radio);
       overflow: hidden;
       box-shadow: var(--sombra-fuerte);
@@ -1204,15 +1306,12 @@
       -webkit-backdrop-filter: blur(2px);
       border: none;
       cursor: pointer;
-      transition:
-        opacity 0.5s var(--transicion),
-        background 0.4s var(--transicion);
+      transition: opacity 0.5s var(--transicion), background 0.4s var(--transicion);
       z-index: 2;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .video-play-btn:hover,
-    .video-play-btn:focus-visible {
+    .video-play-btn:hover, .video-play-btn:focus-visible {
       background: rgba(47, 39, 33, 0.6);
       outline: none;
     }
@@ -1236,9 +1335,7 @@
       position: relative;
     }
 
-    .video-play-btn:hover .video-play-circle {
-      transform: scale(1.08);
-    }
+    .video-play-btn:hover .video-play-circle { transform: scale(1.08); }
 
     .video-play-circle::before {
       content: '';
@@ -1258,208 +1355,143 @@
       margin-top: 4px;
     }
 
-    .video-nav {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.8s var(--transicion);
-    }
-
-    .video-nav.visible {
+    /* BUG FIX: la navegación del video ya no está bloqueada.
+       Antes dependía de onVideoEnded para aparecer. Ahora es
+       siempre visible para no atrapar al usuario. */
+    .scene-video .nav-buttons {
       opacity: 1;
       pointer-events: auto;
     }
 
-    /* ======================================================================
-       SECCIÓN 20 — RESPONSIVE
-       ====================================================================== */
+    /* ==================================================================
+       SECCIÓN 26 — CONFETTI
+       ================================================================== */
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+      display: none;
+    }
 
+    .confetti-container.active { display: block; }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 8px;
+      height: 8px;
+      opacity: 0.85;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.85;
+      }
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==================================================================
+       SECCIÓN 27 — AVISO DE ERROR
+       ================================================================== */
+    .error-toast {
+      position: fixed;
+      bottom: calc(90px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--cafe);
+      color: var(--blanco);
+      padding: 12px 22px;
+      border-radius: var(--radio);
+      font-family: var(--fuente-sans);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      box-shadow: var(--sombra-media);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s, transform 0.4s;
+      z-index: 400;
+      max-width: calc(100% - 44px);
+      text-align: center;
+    }
+
+    .error-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================================================================
+       SECCIÓN 28 — RESPONSIVE
+       ================================================================== */
     @media (max-width: 720px) {
-
-      .scene {
-        padding: 60px 20px 80px;
-      }
-
-      .scene-inner {
-        gap: 28px;
-      }
-
-      .disculpa-text p:first-child::first-letter {
-        font-size: 2.6em;
-        padding: 2px 8px 0 0;
-      }
-
-      .explanation p:first-child::first-letter {
-        font-size: 2.8em;
-        padding: 2px 8px 0 0;
-      }
-
-      .start-icon {
-        width: 70px;
-        height: 70px;
-      }
-
-      .start-icon::before {
-        font-size: 32px;
-      }
-
-      .start-big-btn {
-        padding: 16px 44px;
-        font-size: 13px;
-      }
-
-      .modal-content {
-        padding: 44px 26px 32px;
-      }
-
-      .modal-message {
-        font-size: 1rem;
-        padding-left: 14px;
-      }
-
-      .letter-paper {
-        padding: 48px 28px;
-      }
-
-      .letter-paper::before {
-        inset: 10px;
-      }
-
-      .letter-paper p {
-        font-size: 1rem;
-        line-height: 1.85;
-      }
-
-      .letter-poem {
-        font-size: 1.05rem;
-        padding: 20px 0;
-      }
-
-      .thought-card {
-        padding: 24px 22px;
-      }
-
-      .thought-card h3 {
-        font-size: 1.15rem;
-      }
-
-      .thought-card p {
-        font-size: 0.98rem;
-      }
-
-      .build-item {
-        grid-template-columns: 36px 1fr;
-        gap: 14px;
-      }
-
-      .build-number {
-        font-size: 1.3rem;
-      }
-
-      .build-item p {
-        font-size: 1rem;
-      }
-
-      .envelopes-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .btn {
-        padding: 12px 28px;
-        font-size: 12px;
-      }
-
-      .music-btn {
-        width: 44px;
-        height: 44px;
-        bottom: calc(16px + env(safe-area-inset-bottom));
-        right: 16px;
-        font-size: 18px;
-      }
-
-      .video-play-circle {
-        width: 64px;
-        height: 64px;
-      }
-
-      .video-play-circle::before {
-        border-left: 16px solid var(--cafe);
-        border-top: 10px solid transparent;
-        border-bottom: 10px solid transparent;
-        margin-left: 4px;
-      }
-
+      .scene { padding: 60px 20px 80px; }
+      .scene-inner { gap: 28px; }
+      .disculpa-text p:first-child::first-letter { font-size: 2.6em; padding: 2px 8px 0 0; }
+      .explanation p:first-child::first-letter { font-size: 2.8em; padding: 2px 8px 0 0; }
+      .start-icon { width: 70px; height: 70px; }
+      .start-icon::before { font-size: 32px; }
+      .start-big-btn { padding: 16px 44px; font-size: 13px; }
+      .modal-content { padding: 44px 26px 32px; }
+      .modal-progress { margin: 0 -26px 20px -26px; }
+      .modal-message { font-size: 1rem; padding-left: 14px; }
+      .letter-paper { padding: 48px 28px; }
+      .letter-paper::before { inset: 10px; }
+      .letter-paper p { font-size: 1rem; line-height: 1.85; }
+      .letter-subtitle { font-size: 1.15rem; margin: 26px 0 12px 0; }
+      .poem-stanza { font-size: 1.05rem; }
+      .poem-title { font-size: 1.25rem; }
+      .thought-card { padding: 24px 22px; }
+      .thought-card h3 { font-size: 1.15rem; }
+      .thought-card p { font-size: 0.98rem; }
+      .story-block { padding: 26px 22px; }
+      .story-block h3 { font-size: 1.15rem; }
+      .story-block p { font-size: 1rem; }
+      .envelopes-grid { grid-template-columns: 1fr; }
+      .btn { padding: 12px 28px; font-size: 12px; }
+      .music-btn { width: 44px; height: 44px; bottom: calc(16px + env(safe-area-inset-bottom)); right: 16px; font-size: 18px; }
+      .float-actions { bottom: calc(16px + env(safe-area-inset-bottom)); left: 16px; gap: 8px; }
+      .float-action { width: 38px; height: 38px; font-size: 14px; }
+      .float-action svg { width: 16px; height: 16px; }
+      .dots-nav { display: none; }
+      .video-play-circle { width: 64px; height: 64px; }
+      .video-play-circle::before { border-left: 16px solid var(--cafe); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+      .signature-handwritten { font-size: 1.6rem; }
     }
 
     @media (max-width: 400px) {
-
-      .nav-buttons .btn {
-        width: 100%;
-        max-width: 280px;
-      }
-
-      .scene {
-        padding: 50px 16px 70px;
-      }
-
-      .disculpa-title {
-        font-size: 1.8rem;
-      }
-
-      .intro-title {
-        font-size: 1.9rem;
-      }
-
-      .start-title {
-        font-size: 1.7rem;
-      }
-
-      .letter-paper {
-        padding: 36px 20px;
-      }
-
-      .letter-paper::before {
-        inset: 8px;
-      }
-
-      .thought-card {
-        padding: 20px 18px;
-      }
-
+      .nav-buttons .btn { width: 100%; max-width: 280px; }
+      .scene { padding: 50px 16px 70px; }
+      .disculpa-title { font-size: 1.8rem; }
+      .intro-title { font-size: 1.9rem; }
+      .start-title { font-size: 1.7rem; }
+      .letter-paper { padding: 36px 20px; }
+      .letter-paper::before { inset: 8px; }
+      .thought-card { padding: 20px 18px; }
+      .story-block { padding: 22px 18px; }
     }
 
-    /* ======================================================================
-       SECCIÓN 21 — ACCESIBILIDAD
-       ====================================================================== */
-
+    /* ==================================================================
+       SECCIÓN 29 — ACCESIBILIDAD
+       ================================================================== */
     @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-
-      .rain-drop {
-        animation: none !important;
-        display: none;
-      }
-
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-
-      .music-btn.playing .music-icon {
-        animation: none !important;
-      }
-
-      .start-icon::before {
-        animation: none !important;
-      }
-
+      .rain-drop { animation: none !important; display: none; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .music-btn.playing .music-icon { animation: none !important; }
+      .start-icon::before { animation: none !important; }
+      .loader-icon { animation: none !important; }
+      .confetti-piece { animation: none !important; display: none; }
     }
 
     :focus-visible {
@@ -1468,647 +1500,590 @@
       border-radius: 2px;
     }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
-
 </head>
+<body class="loading">
 
-<body>
+  <!-- ==================================================================
+       PANTALLA DE CARGA
+       ================================================================== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-icon"></div>
+    <div class="loader-text">Preparando algo especial...</div>
+    <div class="loader-bar">
+      <div class="loader-fill" id="loaderFill"></div>
+    </div>
+  </div>
 
-  <!-- ========================================================================
-       AUDIOS DE FONDO
-       SONG1: escenas 0 a 4
-       SONG2: escenas 5 y 6
-       SONG3: escenas 7 y 8
-       ======================================================================== -->
-
+  <!-- ==================================================================
+       AUDIOS
+       ================================================================== -->
   <audio id="song1" loop preload="auto">
     <source src="SONG1.mp3" type="audio/mpeg">
   </audio>
-
   <audio id="song2" loop preload="auto">
     <source src="SONG2.mp3" type="audio/mpeg">
   </audio>
-
   <audio id="song3" loop preload="auto">
     <source src="SONG3.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- ========================================================================
-       BOTÓN FLOTANTE DE MÚSICA
-       ======================================================================== -->
+  <!-- ==================================================================
+       BOTONES FLOTANTES
+       ================================================================== -->
+  <div class="float-actions" aria-label="Acciones">
+    <button class="float-action" id="fullscreenBtn" aria-label="Pantalla completa" title="Pantalla completa">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+      </svg>
+    </button>
+    <button class="float-action" id="shareBtn" aria-label="Compartir" title="Compartir">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"/>
+        <circle cx="6" cy="12" r="3"/>
+        <circle cx="18" cy="19" r="3"/>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+      </svg>
+    </button>
+  </div>
 
-  <button
-    class="music-btn"
-    id="musicBtn"
-    aria-label="Activar o desactivar música"
-    aria-pressed="false"
-    title="Música"
-  >
+  <button class="music-btn" id="musicBtn" aria-label="Activar o desactivar música" aria-pressed="false" title="Música">
     <span class="music-icon" aria-hidden="true">♪</span>
   </button>
-
-  <!-- ========================================================================
-       BARRA DE PROGRESO
-       ======================================================================== -->
 
   <div class="progress-bar" aria-hidden="true">
     <div class="progress-fill" id="progressFill"></div>
   </div>
 
-  <!-- ========================================================================
-       CONTENIDO PRINCIPAL
-       ======================================================================== -->
+  <!-- ==================================================================
+       NAVEGACIÓN POR PUNTOS
+       ================================================================== -->
+  <nav class="dots-nav" id="dotsNav" aria-label="Navegación de escenas"></nav>
 
+  <!-- ==================================================================
+       CONTENIDO PRINCIPAL
+       ================================================================== -->
   <main id="app">
 
-    <!-- ======================================================================
-         ESCENA 0 — PANTALLA DE INICIO
-         ====================================================================== -->
-
-    <section
-      class="scene scene-start active"
-      id="scene-0"
-      aria-label="Pantalla de inicio"
-    >
+    <!-- ==============================================================
+         ESCENA 0 — INICIO
+         ============================================================== -->
+    <section class="scene scene-start active" id="scene-0" aria-label="Pantalla de inicio">
       <div class="scene-inner">
-
-        <div
-          class="start-icon reveal"
-          data-delay="200"
-          aria-hidden="true"
-        ></div>
-
-        <span class="small-caps reveal" data-delay="500">
-          Para ti, Camí
-        </span>
-
-        <h1 class="start-title reveal" data-delay="700">
-          Las cosas que no te digo todos los días
-        </h1>
-
-        <p class="start-sub reveal" data-delay="1000">
-          Una experiencia hecha para ti. Con tiempo. Con calma. Con todo mi amor.
-        </p>
-
+        <div class="start-icon reveal" data-delay="200" aria-hidden="true"></div>
+        <span class="small-caps reveal" data-delay="500">Para ti, Camí</span>
+        <h1 class="start-title reveal" data-delay="700">Las cosas que no te digo todos los días</h1>
+        <p class="start-sub reveal" data-delay="1000">Una experiencia hecha para ti. Con tiempo. Con calma. Con todo mi amor.</p>
         <div class="nav-buttons reveal" data-delay="1300">
-          <button class="btn btn-primary start-big-btn" data-action="next">
-            Comenzar
-          </button>
-          <span class="start-note">
-            🎵 Sube el volumen. La música empieza al tocar.
-          </span>
+          <button class="btn btn-primary start-big-btn" data-action="next">Comenzar</button>
+          <span class="start-note">🎵 Sube el volumen. La música empieza al tocar.</span>
         </div>
-
       </div>
     </section>
 
-    <!-- ======================================================================
+    <!-- ==============================================================
          ESCENA 1 — DISCULPA
-         ====================================================================== -->
-
-    <section
-      class="scene scene-disculpa"
-      id="scene-1"
-      aria-label="Una disculpa antes de empezar"
-    >
+         ============================================================== -->
+    <section class="scene scene-disculpa" id="scene-1" aria-label="Una disculpa antes de empezar">
       <div class="scene-inner">
-
-        <span class="small-caps reveal" data-delay="100">
-          Antes de empezar
-        </span>
-
+        <span class="small-caps reveal" data-delay="100">Antes de empezar</span>
         <div class="ornament reveal" data-delay="300" aria-hidden="true"></div>
-
-        <h1 class="disculpa-title reveal" data-delay="500">
-          Camí, mi corazón...
-        </h1>
-
+        <h1 class="disculpa-title reveal" data-delay="500">Camí, mi corazón...</h1>
         <div class="disculpa-text">
-
-          <p class="reveal" data-delay="800">
-            Te amo demasiado. Y quizá no te he dado detalles últimamente. Por eso quiero empezar pidiéndote una disculpa.
-          </p>
-
-          <p class="reveal" data-delay="1100">
-            Siempre te digo que te amo. Que me encantas. Que me fascinas. Que me gustas. Y es verdad, no lo digo por decirlo. Pero seamos sinceros: a veces las palabras se vuelven costumbre.
-          </p>
-
-          <p class="reveal" data-delay="1400">
-            Y no quiero que se vuelvan costumbre.
-          </p>
-
-          <p class="reveal" data-delay="1700">
-            Porque el amor no puede ser solo palabras bonitas. El amor también son acciones. Son detalles. Son cosas que se hacen, no solo se dicen.
-          </p>
-
-          <p class="reveal" data-delay="2000">
-            Y aunque estamos a la distancia, sé que puedo hacer algo por ti. Algo que no sea solo palabras. Algo que puedas guardar, releer, volver a sentir.
-          </p>
-
-          <p class="reveal" data-delay="2300">
-            Por eso hice esto. Es mi manera de decirte que siempre pienso en ti. Que siempre te amo. Que aunque no pueda estar contigo todo el tiempo, quiero que sepas que estoy aquí.
-          </p>
-
-          <p class="reveal disculpa-final" data-delay="2600">
-            Perdóname si últimamente no te lo he demostrado como mereces. Esto es para ti, Camí.
-          </p>
-
+          <p class="reveal" data-delay="800">Te amo demasiado. Y quizá no te he dado detalles últimamente. Por eso quiero empezar pidiéndote una disculpa.</p>
+          <p class="reveal" data-delay="1100">Siempre te digo que te amo. Que me encantas. Que me fascinas. Que me gustas. Y es verdad, no lo digo por decirlo. Pero seamos sinceros: a veces las palabras se vuelven costumbre.</p>
+          <p class="reveal" data-delay="1400">Y no quiero que se vuelvan costumbre.</p>
+          <p class="reveal" data-delay="1700">Porque el amor no puede ser solo palabras bonitas. El amor también son acciones. Son detalles. Son cosas que se hacen, no solo se dicen.</p>
+          <p class="reveal" data-delay="2000">Y aunque estamos a la distancia, sé que puedo hacer algo por ti. Algo que no sea solo palabras. Algo que puedas guardar, releer, volver a sentir.</p>
+          <p class="reveal" data-delay="2300">Por eso hice esto. Es mi manera de decirte que siempre pienso en ti. Que siempre te amo. Que aunque no pueda estar contigo todo el tiempo, quiero que sepas que estoy aquí.</p>
+          <p class="reveal disculpa-final" data-delay="2600">Perdóname si últimamente no te lo he demostrado como mereces. Esto es para ti, Camí.</p>
         </div>
-
         <div class="nav-buttons reveal" data-delay="3000">
-          <button class="btn btn-primary" data-action="next">
-            Quiero que sepas algo más
-          </button>
+          <button class="btn btn-primary" data-action="next">Quiero que sepas algo más</button>
         </div>
-
       </div>
     </section>
 
-    <!-- ======================================================================
+    <!-- ==============================================================
          ESCENA 2 — INTRO
-         ====================================================================== -->
-
-    <section
-      class="scene scene-intro"
-      id="scene-2"
-      aria-label="Introducción"
-    >
+         ============================================================== -->
+    <section class="scene scene-intro" id="scene-2" aria-label="Introducción">
       <div class="scene-inner">
-
-        <span class="small-caps reveal" data-delay="100">
-          Para ti, Camí
-        </span>
-
+        <span class="small-caps reveal" data-delay="100">Para ti, Camí</span>
         <div class="ornament reveal" data-delay="300" aria-hidden="true"></div>
-
-        <h1 class="intro-title reveal" data-delay="500">
-          Hay algunas cosas que quiero que sepas...
-        </h1>
-
-        <p class="intro-sub reveal" data-delay="1100">
-          No porque no te las haya dicho nunca, sino porque hay sentimientos que merecen algo más que unas cuantas palabras.
-        </p>
-
+        <h1 class="intro-title reveal" data-delay="500">Hay algunas cosas que quiero que sepas...</h1>
+        <p class="intro-sub reveal" data-delay="1100">No porque no te las haya dicho nunca, sino porque hay sentimientos que merecen algo más que unas cuantas palabras.</p>
         <div class="nav-buttons reveal" data-delay="1600">
-          <button class="btn btn-primary" data-action="next">
-            Descubrir
-          </button>
+          <button class="btn btn-primary" data-action="next">Descubrir</button>
         </div>
-
       </div>
     </section>
 
-    <!-- ======================================================================
+    <!-- ==============================================================
          ESCENA 3 — EXPLICACIÓN
-         ====================================================================== -->
-
-    <section
-      class="scene"
-      id="scene-3"
-      aria-label="Una pequeña explicación"
-    >
+         ============================================================== -->
+    <section class="scene" id="scene-3" aria-label="Una pequeña explicación">
       <div class="scene-inner">
-
         <div class="explanation">
-
-          <p class="reveal" data-delay="100">
-            A veces me acostumbro tanto a decirte que te amo, que te quiero y que me encantas, que olvido contarte todo lo que existe detrás de esas palabras.
-          </p>
-
-          <p class="reveal" data-delay="600">
-            Hay pensamientos que tengo sobre ti, cosas que admiro, pequeños detalles que guardo y sentimientos que quizá no siempre expreso de la manera en que quisiera.
-          </p>
-
-          <p class="reveal" data-delay="1100">
-            Y hay algo más: no quería contarte solo lo bonito. También quería contarte lo que pienso cuando los días no son tan fáciles. Porque el amor, para mí, no es solo la parte bonita.
-          </p>
-
-          <p class="reveal" data-delay="1500">
-            Por eso quise reunir algunas de esas cosas aquí. No es una lista de promesas perfectas ni una colección de palabras bonitas. Son pensamientos que quiero compartir contigo, Camí. Contigo, que eres mi niña, mi princesa enojona, mi niña berrinchuda. Contigo, que eres el amor de mi vida.
-          </p>
-
+          <p class="reveal" data-delay="100">A veces me acostumbro tanto a decirte que te amo, que te quiero y que me encantas, que olvido contarte todo lo que existe detrás de esas palabras.</p>
+          <p class="reveal" data-delay="600">Hay pensamientos que tengo sobre ti, cosas que admiro, pequeños detalles que guardo y sentimientos que quizá no siempre expreso de la manera en que quisiera.</p>
+          <p class="reveal" data-delay="1100">Y hay algo más: no quería contarte solo lo bonito. También quería contarte lo que pienso cuando los días no son tan fáciles. Porque el amor, para mí, no es solo la parte bonita.</p>
+          <p class="reveal" data-delay="1500">Por eso quise reunir algunas de esas cosas aquí. No es una lista de promesas perfectas ni una colección de palabras bonitas. Son pensamientos que quiero compartir contigo, Camí. Contigo, que eres mi niña, mi princesa enojona, mi niña berrinchuda. Contigo, que eres el amor de mi vida.</p>
         </div>
-
         <nav class="nav-buttons reveal" data-delay="1900" aria-label="Navegación">
           <button class="btn btn-ghost" data-action="back">Atrás</button>
           <button class="btn btn-primary" data-action="next">Quiero leerlos</button>
         </nav>
-
       </div>
     </section>
 
-    <!-- ======================================================================
+    <!-- ==============================================================
          ESCENA 4 — SOBRES
-         ====================================================================== -->
-
-    <section
-      class="scene"
-      id="scene-4"
-      aria-label="Las cosas que quiero que descubras"
-    >
+         ============================================================== -->
+    <section class="scene" id="scene-4" aria-label="Seis cartas">
       <div class="scene-inner">
-
         <div class="scene-header">
-          <span class="small-caps reveal" data-delay="100">Seis sobres</span>
-          <h2 class="reveal" data-delay="300">Las cosas que quiero que descubras</h2>
-          <p class="reveal" data-delay="600">
-            Toca cada sobre para abrirlo. No hay prisa: puedes leerlo todo, cerrarlo y volver cuando quieras.
-          </p>
+          <span class="small-caps reveal" data-delay="100">Seis cartas</span>
+          <h2 class="reveal" data-delay="300">Para la mujer que me tiene completamente enamorado</h2>
+          <p class="reveal" data-delay="600">Hay cosas que quisiera decirte mirándote a los ojos, otras que me gustaría susurrarte mientras te abrazo y algunas que simplemente quiero dejar escritas para que puedas volver a ellas cuando quieras recordar lo mucho que significas para mí. Por eso quiero dedicarte estas seis cartas. Cada una habla de una parte diferente de lo que siento por ti: la admiración que me inspiras, el efecto que tiene tu voz en mí, la curiosidad que despierta tu mundo, la historia que nos ha unido, el deseo que siento por ti y el amor con el que quiero seguir construyendo lo nuestro.</p>
         </div>
-
         <div class="envelopes-grid" id="envelopesGrid" aria-live="polite"></div>
-
+        <p class="envelopes-counter reveal" data-delay="800" id="envelopesCounter">
+          <strong>0</strong> de <strong>6</strong> cartas leídas
+        </p>
         <nav class="nav-buttons reveal" data-delay="1200" aria-label="Navegación">
           <button class="btn btn-ghost" data-action="back">Atrás</button>
           <button class="btn btn-primary" data-action="next">Continuar</button>
         </nav>
-
       </div>
     </section>
 
-    <!-- ======================================================================
-         ESCENA 5 — DÍAS GRISES
-         ====================================================================== -->
-
-    <section
-      class="scene scene-gris"
-      id="scene-5"
-      aria-label="Cuando lleguen los días grises"
-    >
-
+    <!-- ==============================================================
+         ESCENA 5 — DÍAS DIFÍCILES
+         ============================================================== -->
+    <section class="scene scene-gris" id="scene-5" aria-label="Cuando lleguen los días difíciles">
       <div class="rain-container" aria-hidden="true"></div>
-
       <div class="scene-inner">
-
         <div class="scene-header">
           <span class="small-caps reveal" data-delay="100">Una parte importante</span>
-          <h2 class="reveal" data-delay="300">Porque también habrá días grises...</h2>
-          <p class="reveal" data-delay="600">
-            No quiero contarte solo lo bonito. También quiero contarte esto.
-          </p>
+          <h2 class="reveal" data-delay="300">Cuando lleguen los días difíciles, quiero seguir siendo tu compañero</h2>
+          <p class="reveal" data-delay="600">Mi Camí: Hay algo que quiero que comprendas sobre la manera en que veo nuestra relación: no quiero que nuestro cariño dependa de que todos los días sean perfectos, de que siempre tengamos tiempo o de que las circunstancias estén constantemente a nuestro favor. Quiero algo más real que eso.</p>
         </div>
 
         <article class="thought-card reveal" data-delay="200">
-          <h3>No siempre será sencillo</h3>
-          <p>
-            Sé que la vida no siempre es fácil. Ya lo hemos visto un poquito. Habrá situaciones que nos superen, días en los que las cosas no salgan como queremos y momentos en los que posiblemente no tengamos todas las respuestas.
-          </p>
-          <p>
-            No quiero fingir que nuestra historia estará libre de dificultades. Quiero que seamos conscientes de que amar también implica aprender a enfrentar la realidad.
-          </p>
+          <h3>Nuestra noche, ese pequeño mundo que es solamente nuestro</h3>
+          <p>Hay algo de nosotros que quiero conservar durante muchísimo tiempo: nuestras noches.</p>
+          <p>Me gusta pensar que, después de todos los pendientes, las obligaciones y las cosas que cada uno tuvo que resolver durante el día, existe un momento en el que podemos volver a encontrarnos. La noche es nuestra.</p>
+          <p>Es ese espacio en el que podemos dejar un poquito de lado el ruido del mundo y dedicarnos a nosotros. Me gusta imaginar que llega la hora en que ya no tenemos tantas cosas pendientes y podemos conversar con calma, preguntarnos cómo nos fue, contarnos nuestras ocurrencias y compartir todo aquello que quizá estuvimos esperando decirnos.</p>
+          <p>Quiero nuestras conversaciones largas, esas que comienzan con cualquier tontería y terminan llevándonos a temas que jamás imaginamos. Quiero nuestras risas, tus ocurrencias, mis comentarios, tus pequeñas quejas y esos momentos en los que ninguno tiene demasiado que contar, pero aun así disfruta de estar ahí.</p>
+          <p>Si una noche estás cansada, quiero que puedas descansar sin sentir que me estás fallando. Si tengo demasiadas cosas que resolver, quiero poder atenderlas sin que eso signifique que estoy alejándome de ti. No quiero que nuestra noche sea una obligación. Quiero que sea ese momento al que ambos tengamos ganas de regresar.</p>
+          <p class="thought-emphasis">Quiero que la noche siga siendo nuestra, incluso cuando algún día compartamos el mismo techo.</p>
         </article>
 
         <article class="thought-card reveal" data-delay="200">
-          <h3>Ya lo vivimos una vez</h3>
-          <p>
-            Te voy a ser sincero: la primera vez que dejamos de hablar, yo no quería soltarte. Pero también sabía que no podía forzarte a nada. Yo era directo, intenso, quería todo contigo. Tú no querías nada en ese momento. Y yo lo respeté, aunque por dentro me moría.
-          </p>
-          <p>
-            Y después, sin buscarlo, volvimos. Yo te veía conectada, te veía jugar, y no me aguanté. Te invité. Aceptaste. Y desde esa partida todo se volvió fuerte. Tan fuerte que hoy no me imagino sin ti. Lo nuestro se volvió todo para mí, Camí. Y me encanta que así sea.
-          </p>
+          <h3>Cuando alguno de los dos tenga un día complicado</h3>
+          <p>Mi niña, no todos los días tenemos la misma energía. Habrá días en los que estés feliz, tengas muchísimas cosas que contarme y quieras compartir cada detalle. Pero también habrá días en los que estés cansada, preocupada o simplemente no tengas ganas de hablar demasiado.</p>
+          <p>Y quiero que tengas la libertad de ser así conmigo. No necesitas fingir una sonrisa, inventar una conversación ni aparentar que todo está bien para mantener mi cariño.</p>
+          <p>Si algo te preocupa, quiero escucharte. Si tienes un problema, quiero que sepas que puedes contármelo. Si necesitas llorar, desahogarte o simplemente quedarte un momento en silencio, quiero aprender a acompañarte de la manera que necesites.</p>
+          <p>No siempre tendré una solución para todo, pero sí quiero tener la disposición de escucharte y comprenderte. No quiero minimizar lo que sientes ni decirte que no es para tanto. Quiero aprender a comprender tu mundo emocional, porque tus sentimientos también son importantes para mí.</p>
         </article>
 
         <article class="thought-card reveal" data-delay="200">
-          <h3>También podremos enojarnos</h3>
-          <p>
-            Habrá momentos en los que no estemos de acuerdo, en los que tengamos diferentes perspectivas o en los que alguna situación nos haga sentir mal.
-          </p>
-          <p>
-            Pero quiero que, incluso cuando estemos enojados, recordemos que no somos enemigos. Podemos tener diferencias sin dejar de respetarnos. Podemos expresar nuestro enojo sin lastimarnos intencionalmente. Podemos necesitar tiempo para tranquilizarnos sin convertir la distancia en indiferencia.
-          </p>
+          <h3>Cuando tengamos diferencias</h3>
+          <p>Sé que no siempre pensaremos igual. Somos dos personas distintas, con experiencias, maneras de interpretar las cosas y formas particulares de expresar lo que sentimos.</p>
+          <p>Es posible que en algún momento una palabra nos incomode, que alguno entienda mal una situación o que tengamos opiniones diferentes. Pero quiero que podamos hablarlo.</p>
+          <p>No quiero que una discusión se convierta en una competencia por ver quién tiene la razón. Tampoco quiero que el orgullo nos impida acercarnos cuando lo que realmente necesitamos es comprendernos.</p>
+          <p>Quiero que podamos decirnos: «Esto me hizo sentir mal». «No entendí lo que quisiste decir». «Necesito que hablemos». «Perdóname, no era mi intención lastimarte». Y que esas palabras no se conviertan en una amenaza para lo nuestro, sino en una oportunidad para conocernos mejor.</p>
+          <p>No quiero prometerte que nunca cometeré errores. Quiero comprometerme a reconocerlos, aprender de ellos y cuidar la manera en que te trato.</p>
         </article>
 
         <article class="thought-card reveal" data-delay="200">
-          <h3>Quiero solucionar las cosas contigo</h3>
-          <p>
-            Si alguna vez discutimos, quiero que sepas que mi intención no será ganar una discusión ni demostrar quién tiene la razón. Quiero entender qué pasó, escuchar cómo te sentiste y encontrar una manera de solucionar aquello que nos haya lastimado.
-          </p>
-          <p>
-            Y también quiero tener la humildad de reconocer mis errores, pedir perdón cuando corresponda y demostrar con acciones que puedo hacerlo mejor. Sé que mi manera de pedir perdón es un poco intensa: quiero abrazarte, besarte, llenarte de mimos, hostigarte hasta que sepas que te amo. Pero también sé quedarme callado, admitir mis errores y pedir perdón con palabras. Y si algún día te lastimo, quiero que sepas que no fue mi intención. Quiero aprender a no hacerlo.
-          </p>
+          <h3>Nuestra historia también merece paciencia</h3>
+          <p>Recuerdo que nuestra historia ha tenido momentos diferentes. Hemos tenido acercamientos, momentos complicados, tiempos en los que las circunstancias no fueron las mejores y etapas en las que fue necesario respetar nuestros espacios.</p>
+          <p>No quiero que eso sea una carga para nosotros. Prefiero verlo como parte de una historia que todavía estamos construyendo.</p>
+          <p>Me gusta que hayamos aprendido que no todo tiene que suceder inmediatamente. Que podemos sentir muchísimo cariño y, al mismo tiempo, comprender que cada uno tiene sus propios tiempos.</p>
+          <p>No quiero que el miedo a perder algo nos haga vivirlo con ansiedad. Quiero que la confianza nos permita disfrutarlo. Y si alguna vez atravesamos una etapa difícil, me gustaría que recordáramos todo lo que nos hizo acercarnos, las razones por las que decidimos seguir conociéndonos y la ilusión que tenemos por lo que viene.</p>
         </article>
 
         <article class="thought-card reveal" data-delay="200">
-          <h3>Incluso en los días tristes</h3>
-          <p>
-            Sé que cuando estás triste te quedas callada. Hablas poquito. Te pones pensativa. A veces no me dices lo que piensas y tengo que preguntarte. Y aunque a veces me gustaría que me lo dijeras sin que pregunte, también me gusta que me dejes entrar. Me gusta que me dejes estar.
-          </p>
-          <p>
-            No siempre tendremos la solución a los problemas del otro, pero podemos aprender a escuchar, abrazar emocionalmente, respetar los silencios y recordarnos que no tenemos que atravesarlo todo en soledad.
-          </p>
+          <h3>Quiero que seamos un equipo, no una carga para el otro</h3>
+          <p>Me gustaría que fuéramos de esas parejas que se alegran sinceramente por los logros del otro. Que si consigues algo que llevabas tiempo buscando, yo sea de las primeras personas con las que quieras compartir tu felicidad. Que si yo alcanzo una meta, pueda contártelo con la misma emoción.</p>
+          <p>Quiero que podamos impulsarnos, aconsejarnos cuando sea necesario y recordarnos que nuestros sueños siguen siendo importantes. No quiero que ninguno tenga que abandonar sus proyectos para demostrar amor.</p>
+          <p>Quiero que crezcamos juntos, pero también individualmente. Que podamos tener nuestros propios espacios, amistades, intereses y actividades, sin que eso represente una amenaza para nuestra relación. Y que cuando volvamos a encontrarnos, tengamos nuevas historias que contarnos.</p>
+          <p>Mi niña, quiero una relación en la que podamos respirar tranquilos. Una relación donde haya cariño, deseo, confianza, respeto, comunicación y muchísimas ganas de seguir descubriéndonos.</p>
+          <p class="thought-emphasis">No quiero estar contigo solamente cuando todo sea sencillo. Quiero aprender a construir contigo también cuando la vida nos ponga a prueba.</p>
         </article>
-
-        <article class="thought-card reveal" data-delay="200">
-          <h3>El amor también se construye</h3>
-          <p>
-            Quiero que nuestro amor sea más grande que nuestro orgullo, que nuestras ganas de entendernos sean más grandes que nuestras ganas de discutir y que nuestro deseo de construir algo bonito sea más fuerte que la dificultad de algunos momentos.
-          </p>
-          <p>
-            No significa que debamos ignorar nuestros problemas. Significa que quiero que aprendamos a resolverlos sin olvidar el cariño y el respeto que nos tenemos.
-          </p>
-        </article>
-
-        <article class="thought-card reveal" data-delay="200">
-          <h3>Siempre del mismo lado</h3>
-          <p>
-            Quiero que cuando tengamos un problema recordemos que estamos del mismo lado. Que no se trate de tú contra mí, sino de nosotros intentando encontrar una solución.
-          </p>
-          <p>
-            Quiero que, incluso cuando estemos enojados, recuerdes que siempre voy a estar ahí. Para escucharte. Para hablar. Para lo que necesites. Siempre presente. Y que sepas que, a pesar de todo, siempre te voy a amar. Que nunca me voy a cansar de ti. Que nunca te voy a dejar atrás.
-          </p>
-        </article>
-
-        <p
-          class="final-quote typewriter reveal"
-          data-delay="400"
-          data-text="No quiero que un mal momento nos haga olvidar todas las cosas bonitas que estamos construyendo."
-          data-speed="30"
-        ></p>
 
         <nav class="nav-buttons reveal" data-delay="500" aria-label="Navegación">
           <button class="btn btn-ghost" data-action="back">Atrás</button>
           <button class="btn btn-primary" data-action="next">Continuar</button>
         </nav>
-
       </div>
     </section>
 
-    <!-- ======================================================================
-         ESCENA 6 — CONSTRUIR CONTIGO
-         ====================================================================== -->
-
-    <section
-      class="scene"
-      id="scene-6"
-      aria-label="Lo que quiero construir contigo"
-    >
+    <!-- ==============================================================
+         ESCENA 6 — FUTURO
+         ============================================================== -->
+    <section class="scene" id="scene-6" aria-label="El futuro que sueño construir contigo">
       <div class="scene-inner">
-
         <div class="scene-header">
-          <span class="small-caps reveal" data-delay="100">Compromiso</span>
-          <h2 class="reveal" data-delay="300">Lo que quiero construir contigo</h2>
-          <p class="reveal" data-delay="600">
-            Una relación bonita no se sostiene solo con sentimientos. También se construye con decisiones, responsabilidad y acciones. Y yo quiero construir algo contigo.
-          </p>
+          <span class="small-caps reveal" data-delay="100">El futuro</span>
+          <h2 class="reveal" data-delay="300">El futuro que sueño construir contigo</h2>
+          <p class="reveal" data-delay="600">Mi Camí: Cuando pienso en nosotros, no solamente imagino lo que estamos viviendo ahora. También me descubro pensando en todas esas cosas que todavía nos esperan. Hay tantos momentos que no hemos compartido que a veces me resulta difícil elegir cuál deseo vivir primero.</p>
         </div>
 
-        <div class="build-list">
+        <article class="story-block reveal" data-delay="100">
+          <h3>Febrero: el momento en que quiero preguntártelo de frente</h3>
+          <p>Hay una fecha que me hace especial ilusión. Febrero. Tengo la intención de viajar para verte, porque hay algo que no quiero hacer solamente a través de palabras.</p>
+          <p>Quiero estar frente a ti. Quiero poder mirarte a los ojos, tomar tus manos y decirte lo que significas para mí. Y quiero pedirte que seas mi novia.</p>
+          <p>No quiero que interpretes ese momento como si todo lo que existe entre nosotros comenzara apenas ese día. Porque no es así. Nosotros ya tenemos una historia. Ya existen sentimientos, conversaciones, confianza, complicidad, cariño y momentos que son exclusivamente nuestros.</p>
+          <p>Pero quiero dar ese paso contigo estando frente a frente. Quiero que esa pregunta tenga un recuerdo propio. Que no sea simplemente un mensaje escrito en una conversación, sino un momento que podamos recordar con una sonrisa.</p>
+          <p>Y cuando llegue, espero poder decirte mirándote directamente: «Camí, quiero que seas mi novia. Quiero que lo que estamos construyendo tenga también ese nombre y que podamos seguir escribiendo nuestra historia juntos».</p>
+        </article>
 
-          <div class="build-item reveal" data-delay="100">
-            <span class="build-number">I</span>
-            <p>
-              Quiero que ambos podamos seguir creciendo como personas. Que tengamos nuestros sueños, nuestras metas, nuestros caminos, sin dejar de encontrar un lugar para nosotros. Tú tienes muchos sueños, Camí, y yo quiero verte cumplirlos. Todos. Uno por uno.
-            </p>
-          </div>
+        <article class="story-block reveal" data-delay="100">
+          <h3>Quiero conocer todos esos pequeños detalles de tu vida</h3>
+          <p>Me interesa conocer cómo es tu mundo cuando no estamos hablando. Quiero saber cuáles son tus lugares favoritos, qué cosas disfrutas hacer cuando tienes tiempo libre, qué te gusta comer, qué canciones escuchas cuando estás feliz y cuáles eliges cuando necesitas tranquilidad.</p>
+          <p>Quiero conocer tus costumbres. Me gustaría saber cómo comienzas tus mañanas, qué cosas te hacen reír durante el día y cuáles son esos pequeños detalles que pueden cambiarte el ánimo.</p>
+          <p>Quiero acompañarte a descubrir lugares nuevos, probar cosas diferentes y compartir experiencias que quizá nunca habríamos imaginado. Me gustaría que algún día pudiéramos caminar sin un destino demasiado definido, detenernos en algún sitio que nos llame la atención y terminar convirtiendo una salida cualquiera en uno de nuestros recuerdos favoritos.</p>
+          <p>Quiero que nuestra historia tenga recuerdos que podamos tocar, lugares a los que podamos volver y anécdotas que nos hagan reír años después.</p>
+        </article>
 
-          <div class="build-item reveal" data-delay="100">
-            <span class="build-number">II</span>
-            <p>
-              Quiero admirarte por lo que eres, por lo que haces y por todo aquello que deseas llegar a ser. Porque eres diferente, porque no eres una más, porque tienes carácter y firmeza y, aun así, conmigo eres dulce. Y yo contigo también.
-            </p>
-          </div>
+        <article class="story-block reveal" data-delay="100">
+          <h3>La vida cotidiana que me gustaría compartir contigo</h3>
+          <p>A veces me imagino cosas muy sencillas. Despertar y saber que estás cerca. Preguntarte si descansaste bien, darte un beso en la frente y comenzar el día contigo.</p>
+          <p>Imagino preparar el desayuno, compartir una taza de algo caliente y conversar sobre lo que tenemos pendiente. Imagino que cada uno tenga sus actividades, sus responsabilidades y sus momentos de concentración, pero que podamos reencontrarnos al terminar.</p>
+          <p>Me gusta pensar que podríamos compartir tareas, organizar nuestros pendientes y apoyarnos cuando alguno tenga una semana especialmente complicada. No quiero imaginar una vida en la que todo sea responsabilidad de una sola persona. Quiero una relación donde ambos participemos, ambos aportemos y ambos disfrutemos de lo que vamos construyendo.</p>
+          <p>Y entre todas esas responsabilidades, quiero que nunca falten nuestros momentos de cariño. Quiero que sigamos abrazándonos en la cocina, robándonos besos, haciendo bromas y encontrando motivos para reírnos incluso durante los días más ordinarios.</p>
+        </article>
 
-          <div class="build-item reveal" data-delay="100">
-            <span class="build-number">III</span>
-            <p>
-              No quiero que ninguno de los dos tenga que dejar de ser quien es para construir una relación. Quiero que podamos impulsarnos, acompañarnos y convertirnos en mejores versiones de nosotros mismos.
-            </p>
-          </div>
+        <article class="story-block reveal" data-delay="100">
+          <h3>Quiero que tengas tus sueños y que yo pueda verte cumplirlos</h3>
+          <p>Hay algo que deseo mucho para ti: que puedas vivir una vida de la que te sientas orgullosa. Quiero que tengas oportunidades, que aprendas cosas nuevas, que conozcas lugares y que puedas cumplir esos sueños que quizá todavía no has compartido conmigo.</p>
+          <p>No quiero ser alguien que limite tus posibilidades. Quiero ser alguien que te anime a intentarlo. Si algún día tienes miedo de comenzar algo, me gustaría recordarte lo capaz que eres. Si alcanzas una meta, quiero celebrar contigo. Si algo no sale como esperabas, quiero escucharte y recordarte que un resultado no define todo lo que vales.</p>
+          <p>Y también quiero que tú conozcas mis proyectos, mis metas y las cosas por las que trabajo. Quiero que podamos hablar de nuestro futuro sin sentir que estamos compitiendo por quién avanza más rápido.</p>
+          <p>Me gustaría que ambos pudiéramos mirar atrás y reconocer que, mientras construíamos nuestra relación, también nos ayudamos a convertirnos en personas más completas.</p>
+        </article>
 
-          <div class="build-item reveal" data-delay="100">
-            <span class="build-number">IV</span>
-            <p>
-              Quiero aprender a escucharte incluso cuando no piense igual que tú. Y quiero que tú también me escuches a mí. Que podamos tener opiniones diferentes sin que eso nos separe.
-            </p>
-          </div>
+        <article class="story-block reveal" data-delay="100">
+          <h3>Una noche bajo las estrellas</h3>
+          <p>Hay un plan que me gustaría vivir contigo. Quiero llevarte a un lugar tranquilo, lejos de tantas luces, donde podamos contemplar el cielo. Quiero que tengas la oportunidad de disfrutar ese momento que tanto te ilusiona.</p>
+          <p>Imagino que estaremos juntos, quizá abrazados, mirando las estrellas y conversando sobre todo lo que se nos ocurra. Me gustaría escuchar qué piensas cuando contemplas el universo. Quizá podamos buscar constelaciones, reconocer algunas estrellas o simplemente inventar historias.</p>
+          <p>Y cuando llegue un momento de silencio, quiero poder acercarte hacia mí, darte un beso en la frente y disfrutar de tenerte a mi lado. Tal vez no necesitemos decir demasiado. A veces basta con compartir un lugar, una noche y la compañía de alguien a quien queremos muchísimo.</p>
+          <p>Quiero que algún día ese recuerdo sea nuestro.</p>
+        </article>
 
-          <div class="build-item reveal" data-delay="100">
-            <span class="build-number">V</span>
-            <p>
-              Quiero que tengamos la confianza suficiente para hablar de lo que nos preocupa, de lo que nos hace felices y también de aquello que necesitamos mejorar. Ya hemos hablado de cosas fuertes, Camí. Ya hemos decidido pelear juntos. Y quiero que eso siga siendo así.
-            </p>
-          </div>
+        <article class="story-block reveal" data-delay="100">
+          <h3>Quiero seguir conquistándote</h3>
+          <p>No quiero que el paso del tiempo nos haga olvidar la importancia de los detalles. Quiero seguir escribiéndote, sorprenderte, dedicarte canciones y encontrar pequeñas maneras de hacerte sonreír.</p>
+          <p>Quiero seguir preguntándote cómo estás y escuchar la respuesta con el mismo interés. Quiero seguir descubriendo tus gustos, conocer tus nuevas ideas y sorprenderme con las cosas que todavía no sé de ti.</p>
+          <p>No quiero que pensemos que, por tener una relación formal, ya no necesitamos enamorarnos. Al contrario. Quiero que sigamos teniendo citas, que sigamos coqueteando, que podamos decirnos cosas bonitas y que nunca desaparezca esa emoción de saber que el otro nos desea.</p>
+          <p>Quiero que podamos ser novios, compañeros, cómplices, amigos y amantes. Que tengamos la confianza de hablar de todo, la libertad de reírnos juntos y la ternura de seguir cuidándonos.</p>
+        </article>
 
-          <div class="build-item reveal" data-delay="100">
-            <span class="build-number">VI</span>
-            <p>
-              Quiero que nuestras palabras tengan coherencia con nuestras acciones. Que no te prometa cosas que no puedo cumplir. Que lo que diga, lo haga. Que lo que sienta, lo demuestre. Porque tú mereces hechos, no solo palabras.
-            </p>
-          </div>
-
-          <div class="build-item reveal" data-delay="100">
-            <span class="build-number">VII</span>
-            <p>
-              Quiero que nos sigamos eligiendo libremente, no por obligación, miedo o costumbre, sino porque ambos encontremos razones para continuar construyendo algo bonito. Y yo ya encontré las mías: tú.
-            </p>
-          </div>
-
-        </div>
-
-        <p class="build-closing reveal" data-delay="200">
-          No quiero una relación en la que nunca existan problemas. Quiero una relación en la que ambos tengamos la voluntad de cuidarla.
-        </p>
+        <p class="scene-emphasis reveal" data-delay="200">No quiero construir solamente un futuro en el que estés presente. Quiero construir un futuro en el que ambos nos sintamos felices de habernos elegido.</p>
 
         <nav class="nav-buttons reveal" data-delay="400" aria-label="Navegación">
           <button class="btn btn-ghost" data-action="back">Atrás</button>
           <button class="btn btn-primary" data-action="next">Continuar</button>
         </nav>
-
       </div>
     </section>
 
-    <!-- ======================================================================
-         ESCENA 7 — CARTA FINAL
-         ====================================================================== -->
-
-    <section
-      class="scene"
-      id="scene-7"
-      aria-label="Carta final"
-    >
+    <!-- ==============================================================
+         ESCENA 7 — CUANDO LA DISTANCIA DEJE DE EXISTIR
+         ============================================================== -->
+    <section class="scene" id="scene-7" aria-label="Cuando la distancia deje de existir">
       <div class="scene-inner">
-
         <div class="scene-header">
-          <span class="small-caps reveal" data-delay="100">Una carta para ti</span>
-          <h2 class="reveal" data-delay="300">Hay cosas que quiero que sepas</h2>
+          <span class="small-caps reveal" data-delay="100">Lo que sueño contigo</span>
+          <h2 class="reveal" data-delay="300">Cuando la distancia deje de existir</h2>
         </div>
 
-        <div class="letter-paper reveal" data-delay="500">
+        <div class="letter-paper reveal" data-delay="300">
+          <p class="letter-salute">Mi niña, mi princesa, mi corazón:</p>
 
-          <p class="letter-salute">Camí:</p>
+          <p>Llegamos a una parte que me cuesta escribir sin imaginarte. Porque aquí no solamente quiero hablarte de lo que siento. Quiero contarte algunas de las cosas que sueño vivir contigo, de esos momentos que todavía no han ocurrido, pero que me hacen sonreír cuando los imagino.</p>
 
-          <p>
-            Hay tantas cosas que siento por ti que a veces no sé ni por dónde empezar. Me acostumbré tanto a decirte que te amo, que te quiero, que me encantas, que olvidé contarte todo lo que hay detrás de esas palabras.
-          </p>
+          <p>Quiero que leas estas palabras despacio.</p>
 
-          <p>
-            Y hoy quiero contártelo.
-          </p>
+          <p>Imagínate que por un momento la distancia deja de existir, que ya no tenemos que despedirnos al terminar una conversación y que finalmente podemos compartir el mismo espacio.</p>
 
-          <p>
-            Quiero contarte que antes de ti yo tenía el corazón en silencio. Que había aprendido a sentir poco, a no esperar mucho, a quedarme quieto. Y que un día llegaste tú, con tu risa que no se calla, con tus berrinches, con tu manera de decirme «José Manuel» que me hace sentir regañado y amado al mismo tiempo, y mi pecho supo algo que mi cabeza todavía no entendía: que quería estar contigo desde el primer día.
-          </p>
+          <p>Imagínate que estoy frente a ti. Que puedo acercarme, tomarte de las manos y mirarte detenidamente.</p>
 
-          <p>
-            Quiero contarte que me encanta cuando hablas y hablas porque estás feliz. Que me encanta cuando te ríes de algo que dije y no te das cuenta de que yo me estoy riendo de tu risa. Que me encanta que seas tú, sin filtros, sin máscaras, que digas «no» cuando algo no te gusta, que no te dobles para encajar.
-          </p>
+          <p class="letter-strong">Eso es lo que quiero vivir contigo.</p>
 
-          <p>
-            Quiero contarte que admiro tus sueños, aunque a veces no sé si sueñas, jajaja, y que me emociona pensar en todos los que todavía nos quedan por cumplir. Admiro que seas miedosa y aun así no te quedes quieta. Admiro que ames las estrellas, que sueñes con contemplarlas de una manera especial y diferente. Admiro que pintes, que leas cuando te da por ahí, que escuches música, que hagas las cosas a tu manera. Me encantaría que sigas leyendo. Me encantaría que sigas pintando. Me encantaría que sigas siendo tú.
-          </p>
+          <h3 class="letter-subtitle">El primer abrazo que llevo tanto tiempo imaginando</h3>
 
-          <p>
-            Quiero contarte que nuestras noches son mi parte favorita del día. Que sé que no te gustan las llamadas, y que aun así te quedas despierta hasta que yo me duermo. Que eso, para mí, vale más que mil palabras. Que yo me doy cuenta, Camí. Que lo noto, que lo guardo, que lo agradezco. Y que nuestras noches de CODcito y llamada son nuestro momento. El momento en el que el mundo se apaga y solo estamos nosotros dos.
-          </p>
+          <p>Creo que hay abrazos que comienzan mucho antes de que dos personas puedan encontrarse. El nuestro es uno de ellos. Lo he imaginado tantas veces que a veces me pregunto cómo será realmente.</p>
 
-          <p>
-            Quiero contarte que contigo aprendí que el amor no es solo cuando todo está bonito. Que el amor también es cuando discutimos, cuando nos enojamos, cuando nos quedamos callados. Y que aun así, yo sigo aquí. Que sigo eligiéndote. Que sigo queriendo estar del mismo lado que tú. Ya lo vivimos una vez: cuando dejamos de hablar y volvimos. Y volvimos más fuertes. Y eso me enseñó que sin ti no es lo mismo. Que te extraño cuando no estás. Que mi cuerpo te busca.
-          </p>
+          <p>Quiero acercarme a ti y abrazarte con fuerza, pero con esa delicadeza que se tiene cuando finalmente puedes tocar algo que has esperado durante mucho tiempo. Quiero rodearte con mis brazos y sentir que estás ahí. Quiero apoyar mi rostro cerca de ti, respirar tranquilamente y disfrutar de esos primeros segundos en los que probablemente ninguno necesite decir demasiado.</p>
 
-          <p>
-            Quiero contarte que tengo miedo, a veces. No miedo de ti, sino miedo de no saber cuidarte como mereces. Pero también sé que quiero aprender. Quiero aprender a amarte, a escucharte, a entenderte. Quiero aprender tus lunares, uno por uno, y besarlos. Quiero aprender tus cicatrices, y besarlas también. Quiero aprender lo que te duele para poder ayudarte, y lo que te hace feliz para poder repetirlo. Quiero que me enseñes todo de ti.
-          </p>
+          <p>Quizá nos pongamos nerviosos. Quizá nos dé risa lo extraño que se siente tenernos tan cerca después de haber compartido tantas conversaciones a la distancia.</p>
 
-          <p>
-            Pero también quiero contarte otra cosa, Camí. Quiero contarte lo que sueño contigo. Y no hablo solo de sueños bonitos de esos que se dicen en voz alta. Hablo de los otros. De los que se sienten en el pecho. De los que se te meten en la piel.
-          </p>
+          <p>Pero quiero que sepas algo: no voy a tener prisa por terminar ese abrazo. Quiero disfrutarlo. Quiero que puedas sentir cuánto te he extrañado y cuánto me emociona tenerte frente a mí.</p>
 
-          <p>
-            Quiero despertarme contigo. Quiero verte dormida, con el pelo revuelto y la cara de sueño, y pensar que no hay nada más bonito en el mundo que eso. Quiero hacerte el desayuno en una cocina que sea nuestra, en una casa que sea nuestra, con una vida que sea nuestra. Quiero discutir por tonterías y reconciliarme contigo de la mejor manera. Quiero que me mires desde el otro lado de la mesa y sepa que eres mía, que yo soy tuyo, y que nadie nos va a quitar eso.
-          </p>
+          <p>Después seguramente quiera mirarte, acariciar tu rostro y darte un beso. Un beso que lleve todas esas ganas que hemos guardado, todas esas palabras bonitas que nos hemos dicho y toda la ilusión de haber llegado hasta ese momento. Quiero besarte porque eres tú. Porque eres la mujer que me gusta, la mujer que me atrae y la mujer con la que quiero compartir ese recuerdo.</p>
 
-          <p>
-            Quiero viajar contigo. Quiero perderme contigo en una ciudad que no conozcamos, caminar de la mano sin rumbo, besarte en una esquina cualquiera porque no me aguanto. Quiero verte con el pelo al viento en una playa, con el sol en la cara, riéndote de algo que dije. Quiero hacer el amor contigo en una habitación de hotel que no sea la nuestra, y despertar al día siguiente contigo, y que sea el mejor día de nuestras vidas. Y al siguiente también.
-          </p>
+          <h3 class="letter-subtitle">Quiero descubrirte con mis manos y con mis besos</h3>
 
-          <p>
-            Quiero tener una casita contigo. Una con un sillón grande, de esos en los que caben dos. Y quiero que tú te acuestes encima de mí, con la cabeza en mi pecho, y ver una película que ni siquiera vamos a terminar de ver. Quiero que la casa huela a ti. Quiero tener plantas que se nos mueran por olvidarlas, y reírnos de eso. Quiero tener un perro, o un gato, o los dos, y llamarlos como tú quieras. Quiero tener una vida entera contigo, Camí. No una parte. No un rato. Una vida.
-          </p>
+          <p>Camí, hay algo que me parece precioso de la intimidad: la posibilidad de conocer a alguien de una manera que no se limita a las palabras.</p>
 
-          <p>
-            Quiero que lleguemos a viejitos juntos. Que nos veamos las arrugas y nos sigamos mirando como el primer día. Que nos tomemos de la mano en el parque como dos tórtolos. Que nos riamos de nuestras canas. Que nos digamos «te amo» como si fuera la primera vez, aunque hayan pasado cincuenta años. Que nos quedemos dormidos en el sofá viendo una película, y que nos despertemos abrazados. Que seas mi viejita, y yo tu viejito, y que el mundo entero sepa que fuimos, que somos, y que siempre seremos nosotros.
-          </p>
+          <p>Quiero descubrir cómo se siente tenerte cerca. Quiero acariciar tu rostro, recorrer tus mejillas con mis dedos y apartar suavemente tu cabello para poder mirarte. Quiero besarte la frente, las mejillas, la nariz y los labios. Quiero detenerme en esos pequeños detalles que seguramente terminarán convirtiéndose en mis favoritos.</p>
 
-          <p>
-            Y sí, también quiero las otras cosas. Las que no se dicen tan fácil. Las que se sienten. Quiero desearte como te deseo ahora, y como te voy a desear siempre. Quiero que te sonrías cuando me ves. Quiero que se te acelere el pulso cuando te digo que te amo. Quiero que me busques cuando tengas ganas de mí, porque yo también te voy a buscar. Quiero que seamos esa pareja que no se puede soltar, que se come a besos en la cocina, que se ríe en la cama, que se dice cosas bonitas al oído. Quiero ser tu deseo, Camí. Y quiero que tú seas el mío. Para siempre.
-          </p>
+          <p>Y no puedo dejar de pensar en tus lunares. Me encanta imaginar que tu piel es como un pequeño cielo y que cada uno de ellos es una estrella. Quiero besarlos. Quiero recorrerlos con ternura, descubrirlos uno por uno y hacerte sentir que admiro cada detalle de ti.</p>
 
-          <p>
-            Y todo eso lo quiero contigo. No con nadie más. Contigo. Porque desde que llegaste a mi vida, todo lo demás dejó de importar. Porque eres mi niña, mi princesa enojona, mi niña berrinchuda, mi amor de la vida. Porque eres tú.
-          </p>
+          <p>Me gustaría que pudieras relajarte entre mis brazos y sentir que no tienes que apresurarte ni demostrar nada. Quiero disfrutar de tu cercanía, de tu piel y de esa sensación de tener conmigo a la mujer que tantas veces he imaginado.</p>
 
-          <div class="letter-poem">Te quiero en los días claros,
-te quiero en los días grises,
-te quiero cuando te ríes
-y cuando no quieres hablar.
-Te quiero en cada lunar,
-en cada cicatriz que escondes,
-te quiero cuando me eliges
-y cuando no lo dices.
-Te quiero, Camí, sin prisa,
-te quiero, Camí, sin miedo,
-te quiero con la promesa
-de no dejar de aprender.
-Te quiero hoy, te quiero mañana,
-te quiero en esta vida
-y en las que nos queden por vivir.</div>
+          <p>Quiero que sepas que me pareces hermosa. No solamente cuando estás arreglada o cuando tienes ganas de verte especialmente bonita. También cuando estás cómoda, cuando estás distraída, cuando te ríes de alguna tontería y cuando simplemente eres tú.</p>
 
-          <p>
-            Y quiero contarte, por último, que tengo una promesa para ti. No te prometo que todos nuestros días sean bonitos. Te prometo que, incluso cuando no lo sean, yo voy a seguir aquí. Aprendiendo a amarte. Eligiéndote. Cuidándote. Sin miedo, sin prisa, sin condiciones. Toda la vida, si tú me dejas.
-          </p>
+          <h3 class="letter-subtitle">Quiero nuestra intimidad, nuestra pasión y nuestra complicidad</h3>
 
-          <p>
-            Y si un día te preguntas si sigo aquí, solo tienes que leer esto otra vez. Y recordar que te amo. Que te elijo. Y que no pienso irme a ningún lado.
-          </p>
+          <p>No voy a fingir que no deseo compartir contigo momentos apasionados. Te deseo, Camí. Me atraes muchísimo y me emociona imaginar el día en que podamos disfrutar de nuestra intimidad sin la distancia de por medio.</p>
+
+          <p>Quiero que podamos acercarnos sin prisas, besarnos hasta olvidarnos un poquito del tiempo y descubrir todas esas maneras en las que podemos hacernos sentir bien. Quiero acariciarte, sentir tus manos sobre mí y descubrir cómo reaccionamos cuando estamos tan cerca.</p>
+
+          <p>Me gustaría que pudiéramos hablar de nuestros deseos con naturalidad, expresar lo que nos gusta y descubrir juntos aquello que nos hace sentir más conectados. Quiero que exista esa confianza para acercarnos, detenernos, reírnos, volver a besarnos y disfrutar de cada momento.</p>
+
+          <p>Quiero que nuestra intimidad sea algo de los dos. Que no se trate de cumplir expectativas ni de demostrar nada, sino de compartir el deseo que sentimos y disfrutarlo con libertad.</p>
+
+          <p>Quiero besarte el cuello, acariciarte la espalda, abrazarte por la cintura y acercarte hacia mí. Quiero sentir tu respiración cerca, mirarte a los ojos y disfrutar de esa complicidad que solamente nosotros podemos construir. Quiero que haya ternura, pasión, confianza y reciprocidad.</p>
+
+          <p>Y quiero que también exista esa parte juguetona de nosotros, esa posibilidad de reírnos, provocarnos con cariño y disfrutar de la confianza que vamos creando.</p>
+
+          <p>No quiero separar el deseo del cariño. Quiero que cuando te bese puedas sentir ambas cosas: las ganas que tengo de ti y el amor con el que te estoy tratando.</p>
+
+          <h3 class="letter-subtitle">Quiero quedarme después de los besos</h3>
+
+          <p>Hay algo que también deseo muchísimo y que quizá parece más sencillo, pero para mí tiene un significado enorme. Quiero quedarme contigo después.</p>
+
+          <p>Después de los besos, después de las caricias y después de esos momentos en los que la pasión nos haya acercado tanto. Quiero abrazarte. Quiero acariciarte el cabello, darte pequeños besos y preguntarte si estás cómoda. Quiero poder conversar contigo, sonreír y disfrutar de esa tranquilidad que aparece cuando no tenemos que ir a ninguna parte.</p>
+
+          <p>Me gustaría que pudiéramos quedarnos abrazados, con la sensación de que no necesitamos hacer nada más. Que puedas apoyar tu cabeza sobre mi pecho y escuchar mi respiración. Que yo pueda rodearte con mis brazos y sentir que estamos compartiendo algo verdaderamente nuestro.</p>
+
+          <p>Porque también quiero esa ternura. Quiero consentirte, acariciarte y hacerte sentir querida incluso en los momentos en los que no estemos haciendo nada extraordinario. Quiero que la pasión no sea el único recuerdo de nuestra intimidad. Quiero que recuerdes también los abrazos, las caricias, las risas y la tranquilidad de sentirte acompañada.</p>
+
+        </div>
+
+        <nav class="nav-buttons reveal" data-delay="400" aria-label="Navegación">
+          <button class="btn btn-ghost" data-action="back">Atrás</button>
+          <button class="btn btn-primary" data-action="next">Continuar</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         ESCENA 8 — LA VIDA QUE SUEÑO COMPARTIR
+         ============================================================== -->
+    <section class="scene" id="scene-8" aria-label="La vida que sueño compartir contigo">
+      <div class="scene-inner">
+        <div class="scene-header">
+          <span class="small-caps reveal" data-delay="100">Y después...</span>
+          <h2 class="reveal" data-delay="300">La vida que sueño compartir contigo</h2>
+        </div>
+
+        <div class="letter-paper reveal" data-delay="300">
+          <p class="letter-note">Continuamos</p>
+
+          <h3 class="letter-subtitle">Quiero despertar contigo</h3>
+
+          <p>Mi niña, hay mañanas que todavía no existen, pero que me encanta imaginar. Quiero despertar y encontrarte cerca. Quizá estés dormida, quizá estés comenzando a despertar o quizá me mires con esa expresión de alguien que todavía necesita unos minutos más de descanso.</p>
+
+          <p>Quiero acercarme para darte un beso. Me gustaría acariciar tu cabello, abrazarte y preguntarte si descansaste bien. Quiero esas mañanas en las que podamos quedarnos un ratito más juntos, sin sentir que tenemos que levantarnos inmediatamente.</p>
+
+          <p>Imagino que quizá te dé hambre y terminemos preparando algo de desayunar. Que podamos bromear, conversar y comenzar el día con esa tranquilidad de saber que estamos compartiendo algo bonito.</p>
+
+          <p>También quiero conocer tu carácter por las mañanas. Quizá aparezca esa princesa enojona que tanto me gusta y tenga que ganarme un beso antes de que quieras levantarte. Y seguramente terminaré riéndome.</p>
+
+          <p>Quiero esos momentos cotidianos, mi amor. Quiero conocer cómo eres cuando despiertas, cuando estás cansada, cuando tienes sueño y cuando estás completamente feliz. Quiero que podamos compartir tanto los momentos extraordinarios como los más sencillos.</p>
+
+          <h3 class="letter-subtitle">Quiero viajar contigo y llenar nuestra historia de recuerdos</h3>
+
+          <p>Me gustaría conocer muchos lugares a tu lado. Quiero caminar contigo por calles que ninguno de los dos conozca, descubrir restaurantes, probar comidas diferentes y encontrar lugares que después se conviertan en nuestros favoritos.</p>
+
+          <p>Quiero que tengamos viajes que recordemos durante años. Quizá alguno salga exactamente como lo planeamos y otro termine lleno de imprevistos. Pero me gusta imaginar que incluso esos momentos pueden convertirse en anécdotas que nos hagan reír.</p>
+
+          <p>Quiero conocer esos lugares que siempre has querido visitar y también llevarte a conocer algunos que forman parte de mi mundo. Y entre todos esos planes, quiero cumplir uno que me parece especialmente bonito: contemplar las estrellas contigo.</p>
+
+          <p>Quiero que encontremos un lugar tranquilo, que puedas mirar el cielo y disfrutar de ese momento que tanto te ilusiona. Me gustaría abrazarte por detrás, apoyar suavemente mi rostro cerca del tuyo y quedarme contigo contemplando el universo. Quizá te diga que hay muchísimas estrellas. Pero seguramente terminaré diciéndote que mi favorita está a mi lado.</p>
+
+          <h3 class="letter-subtitle">Quiero nuestras noches, incluso cuando la vida sea cotidiana</h3>
+
+          <p>Hay algo que no quiero perder nunca. Esa costumbre de encontrarnos al final del día. Aunque algún día podamos estar mucho más cerca, quiero conservar nuestras conversaciones nocturnas, nuestras pequeñas bromas y ese espacio en el que podemos contarnos cómo nos fue.</p>
+
+          <p>Quiero que sigamos teniendo un momento para nosotros. Que podamos hablar de nuestros pendientes, compartir nuestras preocupaciones y también decirnos cosas bonitas. Quiero seguir escuchándote. Quiero que sigas contándome tus historias, que me hables de las cosas que te emocionan y que podamos reírnos por cualquier tontería.</p>
+
+          <p>Y si alguna noche estamos cansados, quiero que podamos simplemente abrazarnos y descansar. No quiero que el amor se convierta en una lista de cosas que debemos cumplir. Quiero que sea una elección que podamos disfrutar.</p>
+
+          <h3 class="letter-subtitle">La mujer que quiero seguir eligiendo</h3>
+
+          <p>Camí, quiero que sepas que no solamente me emociona tenerte cerca. Me emociona la posibilidad de compartir una vida contigo.</p>
+
+          <p>Quiero conocer tus sueños, acompañarte cuando algo te preocupe, celebrar tus alegrías y estar presente en esos momentos que quizá no parezcan importantes para nadie más, pero que para ti signifiquen muchísimo.</p>
+
+          <p>Quiero que tengas la confianza de hablar conmigo. Quiero que puedas ser cariñosa, juguetona, seria, sensible, enojona o cualquier otra versión de ti sin sentir que debes ocultarte. Quiero que sigas teniendo tus propios espacios, tus intereses y tus sueños. Y quiero que podamos construir una relación en la que ambos nos sintamos libres de crecer y felices de encontrarnos.</p>
+
+          <p>No quiero que tengas que preguntarte si te deseo, porque quiero que puedas sentirlo. No quiero que tengas que preguntarte si te admiro, porque quiero que puedas verlo en mis ojos. No quiero que tengas que preguntarte si te quiero, porque quiero demostrártelo con mis acciones.</p>
+
+          <p>Y tampoco quiero que tengas que fingir que nunca necesitas cariño. Quiero que sepas que puedes pedirme un abrazo, un beso, unas palabras bonitas o simplemente un ratito de compañía. Quiero que nuestra relación tenga espacio para todo eso.</p>
+
+          <h3 class="letter-subtitle">Febrero y todo lo que todavía nos espera</h3>
+
+          <p>Mi niña, cuando pienso en febrero, siento una emoción difícil de explicar. Quiero viajar para verte, tenerte frente a mí y vivir ese encuentro que tantas veces hemos imaginado. Quiero abrazarte, besarte y disfrutar de tu presencia. Y quiero preguntarte si quieres ser mi novia.</p>
+
+          <p>No porque hasta entonces vayamos a comenzar a querernos, sino porque quiero darle a lo nuestro ese paso especial, de frente, contigo y en un momento que podamos recordar.</p>
+
+          <p>Quiero que sepas que no estoy escribiendo estas páginas pensando únicamente en un día. Estoy escribiéndolas pensando en todo lo que deseo seguir viviendo contigo después de ese día.</p>
+
+          <p>Quiero nuestras primeras citas, nuestros primeros viajes, nuestras primeras celebraciones y todas esas pequeñas tradiciones que iremos inventando. Quiero que tengamos aniversarios, canciones especiales y recuerdos que algún día podamos mirar con nostalgia y felicidad.</p>
+
+          <p>Quiero que dentro de mucho tiempo podamos recordar cómo empezó todo, cómo nos conocimos jugando CODcito y cómo aquella casualidad terminó convirtiéndose en una historia que decidimos cuidar. Y quiero que, cuando llegue ese momento, podamos decir que valió la pena tener paciencia, comprendernos y respetar nuestros tiempos.</p>
+
+          <div class="poem-container">
+            <div class="poem-title">MI CONSTELACIÓN</div>
+
+            <div class="poem-stanza">
+              Camí:<br><br>
+              Si pudiera elegir un cielo<br>
+              para perderme durante una noche,<br>
+              elegiría aquel que pudiera contemplar contigo.
+            </div>
+
+            <div class="poem-stanza">
+              Si pudiera elegir un lugar<br>
+              en el que descansar mis pensamientos,<br>
+              elegiría el espacio entre tus brazos.
+            </div>
+
+            <div class="poem-stanza">
+              Porque hay algo en ti<br>
+              que me hace querer quedarme,<br>
+              conocer tus silencios,<br>
+              escuchar tus historias<br>
+              y descubrir cada rincón de tu universo.
+            </div>
+
+            <div class="poem-stanza">
+              Me gustan tus ojos,<br>
+              tu sonrisa y tu manera de hablar.<br>
+              Me gusta tu carácter,<br>
+              tu ternura y esa forma tan tuya<br>
+              de hacerme sonreír.
+            </div>
+
+            <div class="poem-stanza">
+              Y me gusta imaginar tu piel,<br>
+              tus lunares como pequeñas estrellas,<br>
+              tus labios cerca de los míos<br>
+              y mis besos recorriendo<br>
+              esa constelación que eres tú.
+            </div>
+
+            <div class="poem-stanza">
+              Quiero noches de conversaciones,<br>
+              mañanas de abrazos,<br>
+              tardes de aventuras<br>
+              y momentos en los que solamente<br>
+              necesitemos estar juntos.
+            </div>
+
+            <div class="poem-stanza">
+              Quiero conocerte sin prisa,<br>
+              desearte sin miedo,<br>
+              besarte con ternura<br>
+              y amarte con libertad.
+            </div>
+
+            <div class="poem-stanza">
+              Quiero que seas mi compañera<br>
+              en los días tranquilos<br>
+              y en los días difíciles.
+            </div>
+
+            <div class="poem-stanza">
+              Quiero que tengas tus sueños,<br>
+              que alcances tus metas<br>
+              y que nunca dejes de brillar<br>
+              por querer caminar a mi lado.
+            </div>
+
+            <div class="poem-stanza">
+              Y cuando llegue febrero,<br>
+              cuando finalmente pueda mirarte,<br>
+              tomar tus manos y abrazarte,<br>
+              quiero que mis ojos te digan<br>
+              todo aquello que las palabras<br>
+              han intentado explicarte.
+            </div>
+
+            <div class="poem-stanza">
+              No sé cuántas estrellas existen,<br>
+              ni cuántas noches nos esperan,<br>
+              pero sí sé que hay una mujer<br>
+              con la que quisiera compartirlas.
+            </div>
+
+            <div class="poem-stanza">
+              Esa mujer eres tú, Camí.<br><br>
+              Mi niña, mi princesa,<br>
+              mi deseo, mi ternura<br>
+              y mi constelación favorita.
+            </div>
+          </div>
 
           <p class="letter-signature">
-            Con todo mi amor,
+            Con todo mi amor, mi cariño y mis ganas de seguir construyendo esta historia contigo.
             <br>
-            <strong>José Manuel Navarrete Vázquez</strong>
-            <span class="para">
-              Para ti, Camila Oropeza López.
-              <br>
-              Mi niña. Mi princesa enojona. Mi amor de la vida. Mi corazón.
-              <br>
-              La mujer con la que quiero llegar a viejito.
-            </span>
+            <span class="signature-handwritten" id="finalSignature">José Manuel</span>
           </p>
-
         </div>
 
         <nav class="nav-buttons reveal" data-delay="300" aria-label="Navegación">
           <button class="btn btn-ghost" data-action="back">Atrás</button>
           <button class="btn btn-primary" data-action="next">Continuar</button>
         </nav>
-
       </div>
     </section>
 
-    <!-- ======================================================================
-         ESCENA 8 — CIERRE
-         ====================================================================== -->
-
-    <section
-      class="scene scene-cierre"
-      id="scene-8"
-      aria-label="Cierre"
-    >
+    <!-- ==============================================================
+         ESCENA 9 — CIERRE
+         ============================================================== -->
+    <section class="scene scene-cierre" id="scene-9" aria-label="Cierre">
       <div class="scene-inner">
-
         <div class="ornament reveal" data-delay="200" aria-hidden="true"></div>
-
-        <p class="cierre-frase reveal" data-delay="400">
-          No todos los días serán perfectos, pero quiero que sigamos encontrando razones para hacerlos nuestros.
-        </p>
-
-        <p class="cierre-gracias reveal" data-delay="900">
-          Gracias por ser parte de mi vida, Camí.
-        </p>
-
-        <p class="cierre-nota reveal" data-delay="1300">
-          Hay muchas cosas que todavía quiero decirte.
-          <br>
-          Esta es solamente una pequeña parte.
-        </p>
-
+        <p class="cierre-frase reveal" data-delay="400">No todos los días serán perfectos, pero quiero que sigamos encontrando razones para hacerlos nuestros.</p>
+        <p class="cierre-gracias reveal" data-delay="900">Gracias por ser parte de mi vida, Camí.</p>
+        <p class="cierre-nota reveal" data-delay="1300">Hay muchas cosas que todavía quiero decirte.<br>Esta es solamente una pequeña parte.</p>
         <div class="nav-buttons reveal" data-delay="1700">
           <button class="btn btn-primary" data-action="next">Una última cosa</button>
         </div>
-
       </div>
     </section>
 
-    <!-- ======================================================================
-         ESCENA 9 — VIDEO MUSICAL
-         ====================================================================== -->
-
-    <section
-      class="scene scene-video"
-      id="scene-9"
-      aria-label="Un video para ti"
-    >
+    <!-- ==============================================================
+         ESCENA 10 — VIDEO
+         ============================================================== -->
+    <section class="scene scene-video" id="scene-10" aria-label="Un video para ti">
       <div class="scene-inner">
-
         <div class="scene-header">
           <span class="small-caps reveal" data-delay="100">Una última cosa</span>
           <h2 class="reveal" data-delay="300">Esto lo hice pensando en ti</h2>
         </div>
-
-        <p class="video-dedicatoria reveal" data-delay="500">
-          No supe cómo decirte todo esto solo con palabras, así que lo puse aquí.
-          Dale play, Camí. Esto es para ti.
-        </p>
-
+        <p class="video-dedicatoria reveal" data-delay="500">No supe cómo decirte todo esto solo con palabras, así que lo puse aquí. Dale play, Camí. Esto es para ti.</p>
         <div class="video-frame reveal" data-delay="700">
-          <video
-            id="finalVideo"
-            preload="metadata"
-            playsinline
-            webkit-playsinline
-            x5-playsinline
-            controls
-            aria-label="Video musical dedicado a Camí"
-          >
+          <video id="finalVideo" preload="metadata" playsinline webkit-playsinline x5-playsinline controls aria-label="Video musical dedicado a Camí">
             <source src="VIDEO1.mp4" type="video/mp4">
             Tu navegador no soporta video HTML5.
           </video>
@@ -2116,162 +2091,170 @@ y en las que nos queden por vivir.</div>
             <span class="video-play-circle" aria-hidden="true"></span>
           </button>
         </div>
-
-        <p class="video-hint reveal" data-delay="900">
-          Sube el volumen. Vale la pena.
-        </p>
-
-        <nav class="nav-buttons video-nav" id="videoNav" aria-label="Navegación">
+        <p class="video-hint reveal" data-delay="900">Sube el volumen. Vale la pena.</p>
+        <!-- BUG FIX: navegación siempre visible, no depende de onVideoEnded -->
+        <nav class="nav-buttons reveal" data-delay="1000" aria-label="Navegación">
           <button class="btn btn-ghost" data-action="back">Atrás</button>
           <button class="btn btn-primary" data-action="reset">Volver a leer</button>
         </nav>
-
       </div>
     </section>
 
   </main>
 
-  <!-- ========================================================================
+  <!-- ==================================================================
        MODAL
-       ======================================================================== -->
-
-  <div
-    class="modal"
-    id="modal"
-    aria-hidden="true"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-  >
+       ================================================================== -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-content">
+      <div class="modal-progress" aria-hidden="true">
+        <div class="modal-progress-fill" id="modalProgressFill"></div>
+      </div>
       <button class="modal-close" aria-label="Cerrar" data-close-modal>×</button>
       <h2 class="modal-title" id="modalTitle"></h2>
-      <div class="modal-body"></div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
-  <!-- ========================================================================
-       JAVASCRIPT
-       ======================================================================== -->
+  <!-- ==================================================================
+       CONFETTI
+       ================================================================== -->
+  <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+
+  <!-- ==================================================================
+       TOAST DE ERROR
+       ================================================================== -->
+  <div class="error-toast" id="errorToast" role="status" aria-live="polite"></div>
 
   <script>
-
     /* ======================================================================
-       BLOQUE 01 — DATOS DE LAS CATEGORÍAS
-       ======================================================================
-       Cada categoría tiene:
-       - id: letra del sobre (A, B, C, D, E, F)
-       - title: título del sobre
-       - subtitle: subtítulo descriptivo
-       - messages: array de mensajes que aparecen en el modal
+       BLOQUE 01 — CATEGORÍAS (PARTE 4 — SEIS CARTAS)
        ====================================================================== */
 
     const categories = [
-
-      /* --------------------------------------------------------------------
-         SOBRE A — Lo que admiro de ti
-         -------------------------------------------------------------------- */
       {
         id: 'A',
-        title: 'Lo que admiro de ti',
-        subtitle: 'Hay partes de ti que me gustaría que vieras con los mismos ojos con los que yo las veo.',
+        title: 'Para la mujer que, a mis ojos, es perfecta',
+        subtitle: 'Quisiera que por un momento pudieras mirarte a través de mis ojos. No sé si lograrías comprender completamente lo que veo cuando pienso en ti, pero me encantaría que pudieras sentir, aunque fuera por unos segundos, la admiración y el cariño que despiertas en mí.',
         messages: [
-          'Me pierdo en tu risa. Es de esas cosas que se te quedan grabadas y luego vuelven cuando menos lo esperas. Cuando estás feliz hablas sin parar, te ríes de todo, y yo me quedo en silencio solo para escucharte. No sé si lo notas, pero es una de mis partes favoritas de ti.',
-          'Me fascina que seas tan tú. Que no te disfraces para encajar, que digas que no sin culpa, que no te dobles por nadie. Muy poca gente puede hacerlo. Tú lo haces sin esfuerzo. Y eso, para mí, es gigante.',
-          'Me encanta que seas un poquito enojona. Lo digo en serio, no como queja. Me gusta ese carácter, ese fuego, esa forma tan tuya de no quedarte callada. Me tiene loco. Y me encanta que conmigo también seas tierna. Que puedas ser las dos cosas a la vez sin que te cueste.',
-          'Tus sueños me vuelan la cabeza. Esa forma que tienes de querer cosas, de ir por ellas aunque te tiemble el pulso. Porque sí, eres miedosa, y aun así no te quedas quieta. Y yo te admiro más de lo que te imaginas. Aunque a veces no sé si sueñas, jajaja, sabes que te amo, nunca me canso.',
-          'Amo que las estrellas te muevan algo por dentro. Que sueñes con verlas de una forma especial, distinta, tuya. Me encantaría ser quien esté a tu lado ese día, Camí. Mi corazón. Verte la cara cuando las veas. Quedarme callado. Estar ahí.',
-          'Me vuelve loco cómo pintas, cómo lees cuando te da la gana, cómo escuchas música, cómo haces las cosas a tu manera. Ojalá sigas leyendo. Ojalá sigas pintando. Ojalá sigas siendo tú, con tus canciones y tus silencios.',
-          'Hay algo en ti que no encuentro en nadie más. Tienes carácter, tienes firmeza, puedes plantarte frente a quien sea. Y aun así, conmigo, eres dulce. Esa mezcla es la que me tiene enamorado.'
+          'Mi Camí: Quisiera que por un momento pudieras mirarte a través de mis ojos. No sé si lograrías comprender completamente lo que veo cuando pienso en ti, pero me encantaría que pudieras sentir, aunque fuera por unos segundos, la admiración y el cariño que despiertas en mí.',
+          'Para mí eres una mujer perfecta. Y quiero que entiendas que no lo digo como una frase bonita para hacerte sonreír. Lo digo porque realmente encuentro algo extraordinario en ti. Me encanta tu manera de ser, tu personalidad, tus expresiones, tus ocurrencias y esa combinación tan tuya de ternura, carácter y dulzura.',
+          'Me gusta tu lado consentido, tu lado enojón, esa princesa berrinchuda que de pronto aparece y que, aunque a veces me haga sonreír, también consigue que quiera acercarme a ti y llenarte de besos hasta que se te pase el enojo.',
+          'Me gusta cuando estás feliz y empiezas a hablar sin parar, cuando algo te emociona tanto que parece que tienes mil cosas que contarme al mismo tiempo. Me encanta imaginar tu sonrisa mientras me cuentas tus historias y pensar que, de alguna manera, estoy formando parte de esos momentos que te hacen feliz.',
+          'También me gusta esa parte de ti que no siempre necesita hablar. Sé que a veces puedes quedarte callada, pensativa o simplemente necesitar un momento para ti. No quiero que sientas que tienes que estar alegre para que yo disfrute de tu compañía. Me interesas en todos tus estados de ánimo, incluso cuando no tienes ganas de decir demasiado.',
+          'Quiero conocer tus distintas versiones, no para compararlas, sino porque todas forman parte de la mujer que me enamora.',
+          'Y hay algo que deseo que nunca olvides: no necesitas competir con nadie, parecerte a nadie ni convertirte en otra persona para sentirte especial conmigo. No hay una mujer con la que quiera compararte. Cuando pienso en ti, pienso en ti. En tu rostro, en tu sonrisa, en tu forma de hablar, en tu carácter y en todo aquello que te hace ser Camí.',
+          'Si pudiera elegir nuevamente entre todas las casualidades posibles, volvería a querer coincidir contigo. Volvería a querer conocerte, volvería a querer escucharte y volvería a elegir cada una de esas conversaciones que nos trajeron hasta aquí.',
+          'No sé si alguna vez alcanzarás a comprender lo afortunado que me siento de tenerte en mi vida, pero quiero pasar mucho tiempo demostrándotelo.',
+          'Quiero que te sientas admirada cuando te mire, querida cuando te abrace, escuchada cuando me hables y deseada cuando estemos juntos. Quiero que puedas reconocer en mis ojos esa manera tan especial en la que te veo: como la mujer que me encanta, que me inspira ternura, que me despierta deseo y que ocupa un lugar enorme en mi corazón.',
+          'No eres una casualidad que quiero dejar pasar, mi niña. Eres una mujer con la que quiero seguir escribiendo una historia. Y si algún día te preguntas qué encuentro en ti, quisiera que recordaras esto: Encuentro belleza en tu manera de existir, ternura en tus detalles, emoción en tus palabras y una felicidad muy particular en saber que formas parte de mi vida.',
+          'Para mí, Camí, eres esa mujer que siempre habría querido encontrar.'
         ]
       },
-
-      /* --------------------------------------------------------------------
-         SOBRE B — Las cosas que haces sin darte cuenta
-         -------------------------------------------------------------------- */
       {
         id: 'B',
-        title: 'Las cosas que haces sin darte cuenta',
-        subtitle: 'Los pequeños gestos que quizá consideras cotidianos, pero que para mí tienen un significado enorme.',
+        title: 'Para la voz que me acaricia el alma y despierta mis deseos',
+        subtitle: 'Hay algo de ti que puede acompañarme incluso cuando estamos lejos: tu voz.',
         messages: [
-          'No te gustan las llamadas. Lo sé. Y aun así, cada noche te quedas en la llamada hasta que yo me duermo. Después cuelgas. Y yo, aunque ya no esté despierto, sé que estuviste ahí. No sabes cuánto valoro eso. Es uno de esos gestos que quizá para ti sean pequeños, pero para mí tienen un significado enorme.',
-          'Me avisas dónde estás, qué vas a hacer, con quién. No es tu obligación, lo sé. Pero lo haces. Y eso me dice que piensas en mí antes de hacer las cosas. No sabes lo importante que es eso para mí.',
-          'Me llamas «José Manuel». Y me haces sentir regañado, jajaja. Pero me gusta. Me gusta que me digas así, porque suena a ti. Suena a que me conoces, a que hay confianza, a que soy tuyo y tú eres mía. Y también me dices «corazón» a veces, y me derrites. No sé qué tienes con esas dos palabras, pero me puedes.',
-          'Cuando estás triste te quedas callada. Hablas poquito. Te pones pensativa. Y a veces no me dices lo que piensas y tengo que preguntarte. Y aunque a veces me gustaría que me lo dijeras sin que pregunte, también me gusta que me dejes entrar. Me gusta que me dejes estar. Me gusta que confíes en mí incluso cuando no sabes cómo decirlo.',
-          'Nuestras noches de CODcito y llamada son mi parte favorita del día. No sé si para ti sea igual, pero para mí sí. Es nuestro momento. El momento en el que el mundo se apaga y solo estamos nosotros dos. Y aunque a veces yo diga que tú me acosaste, la verdad es que yo sabía que me gustabas mucho antes. Pero me gusta decirlo así. Me gusta que sea nuestro. Que gai.',
-          'La primera vez que me dijiste que me querías. La primera vez que me dijiste que me amabas. No sabes lo que significó para mí. Tal vez para ti fue un momento, pero para mí fue todo. Me acuerdo perfectamente. Y cada vez que lo recuerdo, me dan ganas de decirte que yo también. Que te quiero. Que te amo. Que eres mi niña.'
+          'Mi corazón: Hay algo de ti que puede acompañarme incluso cuando estamos lejos: tu voz.',
+          'Quizá no imagines cuánto me gusta escucharte. A veces basta con que comiences a hablar para que mi atención se quede completamente contigo. Me gusta escuchar cómo cuentas tus cosas, cómo cambias el tono cuando algo te emociona y cómo puedes pasar de hablar de cualquier tontería a contarme algo que llevabas tiempo pensando.',
+          'Me gusta escucharte reír. Esa risa tuya que quisiera provocar muchas veces, no porque necesite que estés feliz todo el tiempo, sino porque me encanta saber que estás disfrutando un momento conmigo.',
+          'Me gusta cuando te emocionas, cuando tienes tantas cosas que decir que parece que las palabras no te alcanzan y cuando simplemente me permites acompañarte mientras hablas.',
+          'Pero quiero confesarte algo más. Tu voz también tiene una manera muy particular de despertar mi deseo. Hay ocasiones en las que te escucho y me resultas increíblemente sensual. Tu tono, tus palabras y esa forma tuya de expresarte consiguen que mi imaginación se acerque mucho más de lo que la distancia permite.',
+          'A veces quisiera estar frente a ti, escuchar esas mismas palabras cerquita de mi oído, rodearte con mis brazos y besarte lentamente. Me gustaría poder responder a tus susurros con besos, acercarme a tu rostro y decirte cuánto me encantas sin tener que conformarme con imaginarlo.',
+          'Quiero que sepas que tu voz tiene un lugar especial en mis noches. Me gusta cuando compartimos ese momento que hemos hecho nuestro, cuando el día comienza a quedarse atrás y finalmente podemos dedicarnos un espacio. No importa si hablamos de cosas importantes o de cualquier tontería. Me gusta saber de ti.',
+          'Y recuerdo esos momentos en los que te quedas conmigo mientras me vence el sueño. Quizá para alguien más sea algo pequeño, pero para mí tiene una ternura enorme. Me hace sentir acompañado saber que, incluso al final de un día largo, encontramos un ratito para nosotros.',
+          'Quiero que algún día puedas escuchar mi voz estando entre mis brazos. Que pueda decirte cosas bonitas cerquita de ti, que puedas escuchar cuánto te quiero y que mis palabras no sean lo único que te haga sentir querida. Quiero que mis abrazos también hablen.',
+          'Y si alguna vez te digo que tu voz me vuelve loco, créeme. Hay algo en ella que me atrae, que me calma y que, al mismo tiempo, despierta en mí unas ganas inmensas de tenerte cerca.',
+          'Me encanta escucharte, mi niña. Y espero que nunca dejemos de regalarnos esas noches en las que nuestras voces se encuentran y el mundo parece quedarse un poquito más lejos.'
         ]
       },
-
-      /* --------------------------------------------------------------------
-         SOBRE C — Lo que provocas en mí
-         -------------------------------------------------------------------- */
       {
         id: 'C',
-        title: 'Lo que provocas en mí',
-        subtitle: 'Cómo cambia mi día, cómo me siento cuando hablamos y lo que significa tenerte en mi vida.',
+        title: 'Para el universo que existe dentro de ti',
+        subtitle: 'Hay una parte de enamorarse de alguien que me parece especialmente maravillosa: descubrir que esa persona tiene un mundo entero dentro de sí. Y yo quiero conocer el tuyo.',
         messages: [
-          'Antes de ti yo tenía el corazón en silencio. Había aprendido a sentir poco, a no esperar mucho. Y un día llegaste tú, y mi cuerpo lo supo antes que yo. Sentí una ráfaga de emociones que no sabía que podía sentir. Mi pecho lo sabía. Yo lo sabía. Y desde ese día supe que quería estar contigo. Y no me he equivocado.',
-          'Mis días son bastante monótonos. Hago lo mismo casi siempre. Pero desde que estás tú, hay algo distinto. Saber que alguien espera un mensaje mío, que alguien piensa en mí, que alguien me elige, hace que mis días sean más alegres. No sé cómo explicarlo, pero es así. Tú haces que lo cotidiano sea especial.',
-          'Me gusta saber de ti. A veces reviso mi teléfono esperando un mensaje tuyo, sin presión, sin exigirte nada. Solo esperando. Porque me gusta saber cómo estás, qué piensas, cómo te sientes. Y cuando llega, aunque sea un «hola» o una foto de algo que te gustó, el día me cambia. Y quiero que sepas que no te estoy exigiendo atención. Solo quiero que sepas que te pienso. Que te espero. Que me importas.',
-          'Cuando me despierto, lo primero que pienso es en ti. En tu último acto de amor de la noche anterior. En que, aunque no me digas que me amas, tus acciones me lo dicen. Y eso me basta. Me basta y me sobra. Porque tú no necesitas decirlo para que yo lo sienta.',
-          'Me das tranquilidad. Paz. Tiempo. Amor. Energía. No puedo decir que me des algo que nadie más me haya dado, pero sí puedo decir que me lo das de una manera que nadie más me lo había dado. Y eso lo valoro muchísimo. Contigo aprendí que querer a alguien no es solo sentir bonito; también es querer entender. Y a ti me dan ganas de entenderte. Siempre.',
-          'Quiero hacerte sentir querida, comprendida, acompañada. No sé si lo logro siempre, pero es lo que intento. Cada día. Porque tú mereces sentirte así. Y aunque estamos a distancia, quiero que sepas que no estás sola. Que me tienes. Que estoy aquí, del otro lado del teléfono, esperando un mensaje tuyo, pensando en ti.'
+          'Mi niña bonita: Hay una parte de enamorarse de alguien que me parece especialmente maravillosa: descubrir que esa persona tiene un mundo entero dentro de sí. Y yo quiero conocer el tuyo.',
+          'Quiero saber qué piensas cuando estás sola, qué cosas te emocionan, qué recuerdos te hacen sonreír y qué sueños guardas para tu futuro. Quiero conocer las pequeñas razones por las que un día puede convertirse en uno de tus favoritos y también entender qué cosas pueden hacer que una jornada sea difícil para ti.',
+          'Me interesa tu manera de ver la vida. Me gusta saber que tienes intereses propios, que disfrutas pintar, que puedes acercarte a un libro cuando te apetece y que existe en ti esa ilusión tan bonita por contemplar las estrellas.',
+          'Quisiera que algún día me contaras qué imaginas cuando miras el cielo. Qué sientes cuando encuentras una estrella especialmente brillante y qué pensamientos llegan a tu mente cuando te detienes a contemplar la inmensidad.',
+          'Me gustaría compartir ese momento contigo. Imagino una noche tranquila, un lugar donde podamos contemplar el cielo sin prisas y tú señalándome alguna estrella que te llame la atención. Quizá me cuentes algo que sabes sobre ella o quizá inventemos nuestras propias historias mientras miramos hacia arriba. Y yo probablemente termine mirándote más a ti que al cielo.',
+          'Porque hay algo que quiero que sepas: me interesa conocerte más allá de lo que compartes conmigo durante nuestras conversaciones.',
+          'Quiero conocer tus sueños grandes y esos pequeños deseos que quizá no le cuentas a todo el mundo. Quiero saber qué te gustaría aprender, qué lugar te gustaría visitar, qué te gustaría conseguir y cómo imaginas tu vida dentro de algunos años.',
+          'También quiero conocer tus preocupaciones, tus inseguridades y esas cosas que a veces cuesta explicar. No quiero que sientas que debes esconder tus pensamientos para mantener una imagen determinada conmigo. Quiero que tengas la confianza de hablarme con sinceridad.',
+          'Si tienes una idea que te emociona, quiero escucharla. Si tienes una opinión diferente a la mía, quiero conocerla. Si hay algo que te apasiona y puedes pasar horas hablando de ello, quiero regalarte mis oídos.',
+          'Me gustaría que nunca se nos acabaran los temas de conversación, pero también que aprendiéramos a disfrutar de los silencios. Porque conocer a alguien no consiste únicamente en saber qué le gusta. También consiste en aprender a comprender cómo siente, cómo piensa y qué necesita.',
+          'Y yo quiero seguir descubriéndote. Quiero que algún día, cuando llevemos mucho tiempo compartiendo nuestras vidas, todavía existan cosas nuevas que podamos contarnos. Que sigamos teniendo curiosidad por el otro. Que pueda preguntarte cómo estuvo tu día y realmente quiera conocer la respuesta, que tú puedas contarme algo que te emociona y que ambos sigamos encontrando motivos para conversar hasta que la noche nos sorprenda.',
+          'Mi Camí, no quiero conocer solamente tus momentos bonitos. Quiero conocer tu universo completo, con sus estrellas brillantes, sus noches tranquilas y todos esos rincones que todavía no he descubierto. Porque cuanto más conozco de ti, más ganas tengo de seguir haciéndolo.'
         ]
       },
-
-      /* --------------------------------------------------------------------
-         SOBRE D — Lo que me encanta de nosotros
-         -------------------------------------------------------------------- */
       {
         id: 'D',
-        title: 'Lo que me encanta de nosotros',
-        subtitle: 'Nuestra complicidad, las conversaciones, las bromas, las costumbres y los momentos compartidos.',
+        title: 'Para la casualidad que terminó uniendo nuestros caminos',
+        subtitle: 'A veces me resulta increíble pensar en la manera en que comenzó todo. Una partida de CODcito. Una coincidencia entre tantas personas. Un encuentro que, en ese momento, probablemente ninguno de los dos imaginaba que terminaría convirtiéndose en algo tan importante.',
         messages: [
-          'Todo empezó en CODcito. Sin planearlo, sin buscarlo. Y desde entonces no hemos parado. Bueno, paramos un tiempo, pero volvimos. Y volvimos más fuertes. Y eso es algo que me encanta de nosotros: que podemos parar, pero siempre volvemos. Que elegimos volver.',
-          'Nuestro chiste de que tú me acosaste. Jajaja. La verdad es que yo sabía que me gustabas mucho antes, pero me gusta decirlo así. Me gusta que sea nuestro. Me gusta que sea un chiste que solo nosotros entendemos. Y me encanta que, aunque digamos que tú me acosaste, la realidad es que yo fui el que se quedó mirándote desde el primer día.',
-          'Hemos hablado de cosas fuertes. De las que no se hablan al principio. De las que asustan. Y hemos decidido pelear juntos. Quedarnos juntos. Buscar la manera de que funcione. Y eso, para mí, es lo más bonito que tenemos. Porque no es solo amor: es decisión. Y tú y yo decidimos quedarnos.',
-          'Aunque estamos a distancia, siento que esto es real. Y quiero que sepas que respeto tus tiempos, tus ocupaciones, tus responsabilidades. No quiero presionarte ni exigirte nada. Quiero que lo nuestro crezca a su ritmo, con calma. Porque lo que quiero construir contigo no tiene prisa. Quiero que dure.',
-          'Me encanta que seamos tan compatibles. A veces tan iguales, a veces tan diferentes. Pensamos igual en muchas cosas, y en otras vemos las cosas de manera diferente. Y aun así, nos entendemos. Nos elegimos. Nos queremos. Me gusta tu carácter, tu forma de ser, que seas enojona, berrinchuda, que seas firme en tus decisiones. Me gusta todo de ti. Y me gusta que conmigo seas tan dulce. Y que yo contigo también.'
+          'Mi princesa: A veces me resulta increíble pensar en la manera en que comenzó todo. Una partida de CODcito. Una coincidencia entre tantas personas. Un encuentro que, en ese momento, probablemente ninguno de los dos imaginaba que terminaría convirtiéndose en algo tan importante.',
+          'Y todavía me da risa recordar esa historia en la que dices que tú me acosaste. Aunque yo tengo mi propia versión: ya sabía que me gustabas.',
+          'Me gusta recordar cómo poco a poco fuimos encontrando motivos para hablar, cómo las conversaciones comenzaron a tener un lugar en nuestros días y cómo esa persona que al principio era alguien que había conocido jugando terminó convirtiéndose en alguien a quien esperaba encontrar cada noche.',
+          'No sé en qué momento exacto ocurrió. Quizá fue una conversación, una risa, una palabra cariñosa o simplemente la suma de muchos pequeños momentos. Pero un día dejaste de ser solamente alguien con quien compartía partidas y comenzaste a ser alguien de quien quería saber más.',
+          'Quería saber cómo estabas, qué habías hecho, qué te había pasado durante el día y si había algo que te hubiera hecho sonreír. Y entonces empezaron a aparecer esas pequeñas costumbres que ahora tienen un significado especial para mí.',
+          'Tus palabras, tus ocurrencias, tus maneras de llamarme, esos momentos en los que me dices José Manuel y consigo sentir que me están llamando la atención, y también cuando me dices corazón y haces que todo suene mucho más dulce.',
+          'Me gusta que tengamos nuestras propias maneras de hablarnos. Me gusta que existan cosas que quizá para otras personas no tendrían ningún significado, pero que para nosotros forman parte de nuestra historia. Y quiero que sigamos acumulando muchas más.',
+          'No quiero que pensemos que lo más bonito ya ocurrió. Al contrario, siento que todavía tenemos muchísimas experiencias por delante.',
+          'Tenemos pendiente conocernos en persona, compartir nuestro primer abrazo, caminar juntos, descubrir cómo se siente estar cerca y vivir todas esas pequeñas cosas que hasta ahora solamente podemos imaginar. Tenemos pendiente ese febrero que espero con tanta ilusión.',
+          'Y también tenemos pendiente seguir conociéndonos, porque aunque ya existe algo muy especial entre nosotros, todavía hay muchísimas cosas que quiero descubrir de ti.',
+          'Me gusta que no estemos intentando apresurar cada etapa. Me gusta que podamos comprender que ambos tenemos responsabilidades, que existen días complicados y que no siempre podemos coincidir como quisiéramos. Eso no significa que lo nuestro tenga menos importancia. Al contrario, me gusta que estemos aprendiendo a construir algo que pueda convivir con nuestras vidas reales.',
+          'Quiero que sigamos siendo cómplices, que podamos reírnos de nuestras propias ocurrencias y que nunca perdamos esa naturalidad que nos permitió acercarnos.',
+          'Y si alguna vez volvemos a recordar cómo nos conocimos, quiero que podamos sonreír pensando que una partida terminó llevándonos a una historia que ninguno de los dos tenía planeada.',
+          'Qué bonita casualidad la nuestra, Camí.'
         ]
       },
-
-      /* --------------------------------------------------------------------
-         SOBRE E — Lo que todavía quiero descubrir contigo
-         -------------------------------------------------------------------- */
       {
         id: 'E',
-        title: 'Lo que todavía quiero descubrir contigo',
-        subtitle: 'Las experiencias que quiero vivir, los momentos que deseo compartir y todo lo que nos falta por conocer.',
+        title: 'Para la mujer que deseo, admiro y quiero entre mis brazos',
+        subtitle: 'Quiero hablarte de algo que también forma parte de lo que siento por ti: el deseo.',
         messages: [
-          'Quiero conocer cómo ves el mundo. Tus pensamientos, tus sentimientos, tus gustos. Esa manera tuya de ver la vida que me tiene tan enamorado. Quiero saber qué piensas cuando estás callada. Qué sientes cuando te ríes. Qué te pasa por la cabeza cuando no me dices nada y te quedas pensativa. Quiero conocerte cada día un poco más. No solo la versión que muestras, sino también la que guardas.',
-          'Quiero conocer tu cuerpo. Cada lunar, cada marca, cada rincón que todavía no me has mostrado. Quiero saber dónde están, cómo son, de qué tamaño. Quiero recorrerte despacio, sin prisa, besando cada uno como si fuera el primero. Quiero aprenderme tu piel de memoria. Quiero que seas mía de esa manera que solo yo voy a conocer.',
-          'Quiero conocer tus cicatrices del alma. Las que te duelen. Las que te marcaron. Quiero saber qué te pasó, y quiero besarlas. Quiero curarlas con todo lo que tengo. Quiero que sepas que no estás sola. Que me tienes. Que estoy aquí.',
-          'Tengo un plan de cinco años. Uno con una casita, contigo. Un sillón en la sala. Tú encima de mí. Una película, un libro, lo que sea. Y yo con mi brazo rodeándote. Y el mundo entero puede esperar. Ese es mi sueño. Y es un sueño que quiero construir contigo.',
-          'Quiero viajar contigo. A muchos lados. Conocer lugares, conocer gente, conocer comidas. Quiero que el mundo sea nuestro. Quiero que cada lugar que conozca tenga un pedacito de ti. Y quiero que cada lugar que conozcas tenga un pedacito de mí.',
-          'Quiero, sobre todo, estar contigo el día que veas las estrellas como siempre has soñado. Quiero ser quien esté a tu lado en ese momento. Quiero contemplarlas contigo, en silencio, sin prisa, con el cielo entero sobre nosotros. Porque si hay algo que quiero compartir contigo, Camí, es eso. Ese sueño tuyo. Y quiero que sepas que, cuando llegue ese día, yo voy a estar ahí. Contigo. Mirando las estrellas.',
-          'Me emociona pensar en nuestra primera noche juntos. No la noche de una película, no la noche de una idea. La noche real. En la que estemos abrazados, en la que nos veamos, en la que no haga falta nada más que estar. La noche en la que por fin pueda decirte, mirándote a los ojos, todo lo que hoy te escribo. Y quiero que sea pronto.'
+          'Mi amor: Quiero hablarte de algo que también forma parte de lo que siento por ti: el deseo. Porque me encantas. Me atraes de una manera que no quiero disimular ni reducir a una frase sencilla.',
+          'Me gusta imaginarte cerca, tenerte frente a mí y poder demostrarte con mis manos, mis besos y mis abrazos todo aquello que hoy solamente puedo expresarte con palabras.',
+          'Quiero mirarte detenidamente. Quiero descubrir cada expresión de tu rostro, acercarme a ti, acariciar tus mejillas y detenerme un instante antes de besarte. Me gusta imaginar ese primer beso en el que finalmente podamos dejar de pensar en la distancia.',
+          'Quiero besarte con ternura, pero también con todas esas ganas que he guardado durante tanto tiempo.',
+          'Quiero rodearte con mis brazos, sentir tu cuerpo junto al mío y acariciarte como quien tiene delante a una persona que le parece extraordinariamente hermosa.',
+          'Y sí, quiero admirar cada parte de ti. Tus ojos, tus labios, tu cabello, tus manos y cada uno de esos pequeños detalles que te hacen tan especial. Quiero descubrir tus lunares y besarlos uno por uno, imaginando que son pequeñas estrellas repartidas sobre tu piel.',
+          'Me gusta esa imagen de ti como una constelación. Una constelación que no quiero contemplar desde lejos, sino descubrir con delicadeza, con cariño y con todo el deseo que despiertas en mí.',
+          'Quiero que sepas que me atraes muchísimo. Que puedo imaginarte y sonreír, que a veces tus palabras despiertan pensamientos bastante atrevidos y que tengo unas ganas enormes de compartir contigo esa intimidad que hemos imaginado.',
+          'Quiero que podamos explorar nuestra pasión sin vergüenza, con confianza y con la tranquilidad de saber que ambos deseamos estar ahí.',
+          'Me gustaría descubrir qué caricias te gustan, qué besos te hacen cerrar los ojos y qué pequeños gestos consiguen hacerte sentir especialmente querida. Quiero que exista reciprocidad, que ambos podamos expresar nuestros deseos y que cada acercamiento sea algo que disfrutemos juntos.',
+          'Quiero besarte el cuello, acariciarte la espalda, acercarte hacia mí y perderme un rato en tus abrazos. Quiero sentir tus manos sobre mí, tus besos y esa complicidad que nace cuando dos personas se desean y se sienten completamente cómodas una con la otra.',
+          'Y cuando llegue el momento de compartir nuestra intimidad, quiero que sea una experiencia en la que no tengamos que demostrar nada. Que podamos disfrutar, descubrirnos, reírnos si algo nos pone nerviosos y dejarnos llevar por lo que ambos sentimos.',
+          'No quiero que pienses que solamente deseo tu cuerpo. Deseo tu cercanía, tu cariño, tu confianza y tu compañía. Quiero tu cuerpo porque es parte de la mujer que me vuelve loco, pero también quiero tu corazón porque es parte de la mujer de la que estoy enamorado.',
+          'Y hay algo que me parece todavía más bonito: después de besarte, acariciarte y disfrutar de nuestra intimidad, quiero seguir queriéndote exactamente igual. Quiero abrazarte, darte besitos, acariciar tu cabello y quedarme contigo. Quiero que la pasión y la ternura tengan el mismo lugar en nuestra historia.',
+          'Porque me encantaría que algún día pudieras sentir que estás con un hombre que no solamente te desea cuando te tiene cerca, sino que también te admira, te respeta y te quiere profundamente.',
+          'Mi niña, me encantas. Me encanta imaginarte, me encanta pensarte y me emociona muchísimo la posibilidad de tenerte entre mis brazos.'
         ]
       },
-
-      /* --------------------------------------------------------------------
-         SOBRE F — Algo que quiero que nunca olvides
-         -------------------------------------------------------------------- */
       {
         id: 'F',
-        title: 'Algo que quiero que nunca olvides',
-        subtitle: 'Pensamientos más profundos sobre nuestro amor, el compromiso y el futuro que quiero contigo.',
+        title: 'Para que siempre sepas cuánto te quiero y el lugar que tienes en mi vida',
+        subtitle: 'Quiero que exista algo entre nosotros que nunca tengamos que poner en duda: la tranquilidad de saber que podemos contar el uno con el otro.',
         messages: [
-          'Quiero que nunca olvides que, a pesar de todo, siempre te voy a amar. Que nunca me voy a cansar de ti. Que nunca te voy a dejar atrás. Que siempre vas a estar presente en mi vida. Aunque el día sea gris, aunque estemos enojados, aunque no sepamos qué hacer. Siempre.',
-          'Quiero que nunca olvides que la distancia no cambia lo que siento. Que aunque a veces no pueda estar a tu lado, estoy pensando en ti. Que aunque no te escriba, te estoy pensando. Que aunque no te llame, te estoy esperando. Que no estoy con prisa. Que lo nuestro es real. Y que quiero hacerlo bien.',
-          'Quiero que nunca olvides que no quiero presionarte. No quiero exigirte atención. No quiero que sientas que me debes algo. Quiero que sepas que, si un día estás ocupada, si no puedes hablar, si necesitas tu espacio, está bien. Yo voy a estar aquí. Siempre. Sin condiciones.',
-          'Quiero que nunca olvides que, incluso cuando estemos enojados, yo voy a estar ahí. Para escucharte. Para hablar. Para lo que necesites. Siempre. Siempre presente. Ese es mi objetivo. Siempre presente. Siempre.',
-          'Quiero que nunca olvides que lo mío es recíproco. Que si tú sientes algo por mí, yo lo voy a sentir el doble. Que si tú me amas, yo te voy a amar toda la vida. Que si tú me eliges, yo te voy a elegir a ti. Todos los días. Sin dudarlo.',
-          'Quiero que nunca olvides que no quiero una historia perfecta. Quiero una historia nuestra. Con días bonitos, con días grises, con días en los que no sepamos qué hacer, pero con una cosa clara: que estamos juntos. Que no somos enemigos. Que el problema no es entre nosotros, sino que es algo que enfrentamos los dos. Y que yo, mientras esté contigo, voy a estar del mismo lado que tú. Siempre. Camí, mi corazón.'
+          'Mi corazón: Quiero que exista algo entre nosotros que nunca tengamos que poner en duda: la tranquilidad de saber que podemos contar el uno con el otro.',
+          'No quiero que tengas que aparentar estar bien para hablar conmigo. No quiero que sientas que debes ocultar tus preocupaciones, tus tristezas o tus días complicados para no incomodarme. Quiero que puedas acercarte a mí tal como estés.',
+          'Si estás feliz, quiero celebrar contigo. Si estás emocionada por algo, quiero escucharte hablar de ello. Si tienes una preocupación, quiero que puedas compartirla conmigo sin sentir que estás siendo una carga. Y si algún día no sabes cómo explicar lo que te sucede, tampoco tienes que encontrar las palabras inmediatamente. Podemos ir poco a poco.',
+          'Me gustaría aprender a reconocer cuándo necesitas que te escuche, cuándo quieres un consejo y cuándo simplemente necesitas sentirte acompañada. No quiero intentar solucionar todo antes de comprender qué estás sintiendo. Quiero escucharte de verdad.',
+          'También quiero que sepas que no tienes que estar disponible para mí a cada momento. No quiero que abandones tus actividades, tus responsabilidades o tus espacios personales para demostrarme cariño. Me gusta que tengas tu vida, tus proyectos y tus propios momentos.',
+          'Quiero que podamos ser dos personas que se quieren profundamente y que, al mismo tiempo, respetan el mundo individual del otro.',
+          'Y cuando llegue la noche, cuando finalmente tengamos ese espacio que tanto nos gusta compartir, quiero que podamos encontrarnos sin presiones. Que puedas contarme cualquier cosa, que podamos reírnos y que, incluso después de un día complicado, encontremos un pequeño momento para nosotros.',
+          'Quiero que nuestra relación sea un lugar donde exista confianza, no miedo; tranquilidad, no exigencias; cariño, no obligaciones.',
+          'No quiero que tengas que preguntarte si eres importante para mí cada vez que estoy ocupado. Quiero que comprendas que puedo tener un día lleno de responsabilidades y seguir pensando en ti, extrañándote y deseando que llegue el momento de volver a encontrarnos. Porque el cariño no desaparece cuando estamos ocupados.',
+          'Y tampoco quiero que el amor se convierta en una competencia por ver quién escribe primero, quién dedica más tiempo o quién demuestra más. Quiero que podamos querernos con libertad, sin estar contando cada gesto.',
+          'Quiero que nos cuidemos. Que podamos reconocer nuestros errores, pedir perdón cuando corresponda y hablar de aquello que necesitamos mejorar. Que no tengamos miedo de decirnos la verdad. Que podamos construir una confianza tan bonita que ninguno tenga que fingir ser alguien diferente.',
+          'Y sobre todo, quiero que recuerdes que me importas muchísimo. No solamente me interesa compartir contigo los momentos románticos. Me interesa tu tranquilidad, tus sueños, tus alegrías y tu bienestar. Quiero estar presente en tu vida de una manera que te haga sentir acompañada y querida.',
+          'No quiero que estas palabras se queden en una carta. Quiero que, con el tiempo, puedas reconocerlas en mis decisiones, en mi paciencia, en mi respeto y en la manera en que te trato.',
+          'Mi niña, quiero que tengas un lugar seguro en mi cariño. Y quiero que sepas que, entre todas las cosas que todavía nos quedan por vivir, una de las que más ilusión me hace es seguir descubriendo cómo querernos cada vez mejor.',
+          'Porque no quiero que solamente sepas que te quiero. Quiero que puedas sentirlo.'
         ]
       }
-
     ];
 
     /* ======================================================================
@@ -2280,16 +2263,20 @@ y en las que nos queden por vivir.</div>
 
     const scenes = Array.from(document.querySelectorAll('.scene'));
     const progressFill = document.getElementById('progressFill');
+    const dotsNav = document.getElementById('dotsNav');
+    const loader = document.getElementById('loader');
+    const loaderFill = document.getElementById('loaderFill');
+    const errorToast = document.getElementById('errorToast');
+    const confettiContainer = document.getElementById('confettiContainer');
+
     let currentScene = 0;
+    let readCategories = new Set();
+    let loaderProgress = 0;
+
+    const STORAGE_KEY = 'cami-experience-v1';
 
     /* ======================================================================
-       BLOQUE 03 — MÚSICA POR SECCIÓN
-       ======================================================================
-       Tres canciones. Una por bloque de escenas:
-       - SONG1: escenas 0 a 4 (inicio, disculpa, intro, explicación, sobres)
-       - SONG2: escenas 5 y 6 (días grises, construir)
-       - SONG3: escenas 7 y 8 (carta, cierre)
-       - null: escena 9 (video, silencio)
+       BLOQUE 03 — MÚSICA
        ====================================================================== */
 
     const songs = {
@@ -2297,9 +2284,8 @@ y en las que nos queden por vivir.</div>
       2: document.getElementById('song2'),
       3: document.getElementById('song3')
     };
-
     const musicBtn = document.getElementById('musicBtn');
-    const sceneSongMap = [1, 1, 1, 1, 1, 2, 2, 3, 3, null];
+    const sceneSongMap = [1, 1, 1, 1, 1, 2, 2, 3, 3, 3, null];
 
     let activeSongId = null;
     let musicStarted = false;
@@ -2308,10 +2294,16 @@ y en las que nos queden por vivir.</div>
     Object.values(songs).forEach(audio => {
       if (audio) {
         audio.volume = 0.28;
+        audio.addEventListener('error', () => {
+          showError('No se pudo cargar un archivo de audio.');
+        });
         audio.load();
       }
     });
 
+    /**
+     * Reproduce una canción y actualiza el estado del botón.
+     */
     function playSong(song) {
       const promise = song.play();
       if (promise !== undefined) {
@@ -2323,10 +2315,14 @@ y en las que nos queden por vivir.</div>
           })
           .catch(() => {
             musicBtn.classList.remove('playing');
+            showError('El navegador bloqueó el audio. Toca el botón ♪ de nuevo.');
           });
       }
     }
 
+    /**
+     * Cambia la canción activa según la escena.
+     */
     function setSong(songId) {
       if (songId === activeSongId) return;
       if (activeSongId && songs[activeSongId]) songs[activeSongId].pause();
@@ -2347,11 +2343,14 @@ y en las que nos queden por vivir.</div>
     }
 
     musicBtn.addEventListener('click', () => {
+      // BUG FIX: respetar sceneSongMap en escena del video (null)
       if (activeSongId === null) {
-        activeSongId = 1;
+        const desired = sceneSongMap[currentScene];
+        if (desired === null || !songs[desired]) return;
+        activeSongId = desired;
         musicStarted = true;
         musicUserPaused = false;
-        playSong(songs[1]);
+        playSong(songs[desired]);
         return;
       }
       const song = songs[activeSongId];
@@ -2369,11 +2368,7 @@ y en las que nos queden por vivir.</div>
     });
 
     /* ======================================================================
-       BLOQUE 04 — OBSERVADORES
-       ======================================================================
-       IntersectionObserver para activar las animaciones de aparición
-       (reveal) y el efecto máquina de escribir (typewriter) cuando el
-       elemento entra en el viewport.
+       BLOQUE 04 — REVEAL OBSERVER
        ====================================================================== */
 
     const revealObserver = new IntersectionObserver(
@@ -2389,37 +2384,38 @@ y en las que nos queden por vivir.</div>
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
 
-    const typeObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !entry.target.dataset.typed) {
-            entry.target.dataset.typed = 'true';
-            typeText(entry.target);
-            typeObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
+    /* ======================================================================
+       BLOQUE 05 — NAVEGACIÓN POR PUNTOS
+       ====================================================================== */
 
-    function typeText(el) {
-      const text = el.dataset.text || el.textContent || '';
-      const speed = parseInt(el.dataset.speed || '30', 10);
-      el.textContent = '';
-      el.classList.add('typing');
-      let i = 0;
-      const timer = setInterval(() => {
-        el.textContent += text[i];
-        i++;
-        if (i >= text.length) {
-          clearInterval(timer);
-          el.classList.remove('typing');
-        }
-      }, speed);
+    const sceneLabels = [
+      'Inicio', 'Disculpa', 'Introducción', 'Explicación',
+      'Cartas', 'Días difíciles', 'Futuro',
+      'Intimidad', 'Vida', 'Cierre', 'Video'
+    ];
+
+    function buildDots() {
+      sceneLabels.forEach((label, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot';
+        dot.dataset.label = label;
+        dot.dataset.sceneIndex = String(i);
+        dot.setAttribute('aria-label', `Ir a: ${label}`);
+        dot.addEventListener('click', () => goToScene(i));
+        dotsNav.appendChild(dot);
+      });
+    }
+
+    function updateDots(index) {
+      dotsNav.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+        dot.classList.toggle('visited', i < index);
+      });
     }
 
     /* ======================================================================
-       BLOQUE 05 — RENDER DE SOBRES
+       BLOQUE 06 — RENDER DE SOBRES
        ====================================================================== */
 
     function renderEnvelopes() {
@@ -2430,29 +2426,49 @@ y en las que nos queden por vivir.</div>
         btn.type = 'button';
         btn.className = 'envelope reveal';
         btn.dataset.delay = String(i * 100);
+        btn.dataset.categoryId = cat.id;
         btn.setAttribute('aria-label', `Abrir sobre: ${cat.title}`);
         btn.innerHTML = `
           <span class="envelope-seal" aria-hidden="true">${cat.id}</span>
           <span class="envelope-title">${cat.title}</span>
-          <span class="envelope-hint">Toca para abrir</span>
+          <span class="envelope-hint">
+            <span class="read-mark" aria-hidden="true"></span>
+            <span class="hint-text">Toca para abrir</span>
+          </span>
         `;
-        btn.addEventListener('click', () => openModal(cat));
+        btn.addEventListener('click', () => openModal(cat, btn));
         grid.appendChild(btn);
         revealObserver.observe(btn);
       });
     }
 
+    function updateEnvelopeRead(categoryId) {
+      const btn = document.querySelector(`.envelope[data-category-id="${categoryId}"]`);
+      if (!btn) return;
+      btn.classList.add('read');
+      const hint = btn.querySelector('.hint-text');
+      if (hint) hint.textContent = 'Leída';
+      updateReadCounter();
+    }
+
+    function updateReadCounter() {
+      const counter = document.getElementById('envelopesCounter');
+      if (!counter) return;
+      counter.innerHTML = `<strong>${readCategories.size}</strong> de <strong>${categories.length}</strong> cartas leídas`;
+    }
+
     /* ======================================================================
-       BLOQUE 06 — MODAL
+       BLOQUE 07 — MODAL
        ====================================================================== */
 
     const modal = document.getElementById('modal');
     const modalTitle = modal.querySelector('.modal-title');
-    const modalBody = modal.querySelector('.modal-body');
+    const modalBody = document.getElementById('modalBody');
+    const modalProgressFill = document.getElementById('modalProgressFill');
     let lastFocused = null;
 
-    function openModal(category) {
-      lastFocused = document.activeElement;
+    function openModal(category, triggerBtn) {
+      lastFocused = triggerBtn || document.activeElement;
       modalTitle.textContent = category.title;
       modalBody.innerHTML = '';
       const subtitle = document.createElement('p');
@@ -2470,6 +2486,12 @@ y en las que nos queden por vivir.</div>
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       modal.querySelector('.modal-close').focus();
+      modalProgressFill.style.width = '0%';
+
+      // Marcar como leída
+      readCategories.add(category.id);
+      updateEnvelopeRead(category.id);
+      saveProgress();
     }
 
     function closeModal() {
@@ -2493,22 +2515,24 @@ y en las que nos queden por vivir.</div>
       if (!focusables.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // Progreso interno del modal
+    modalBody.addEventListener('scroll', () => {
+      const scrollTop = modalBody.parentElement.scrollTop;
+      const scrollHeight = modalBody.parentElement.scrollHeight - modalBody.parentElement.clientHeight;
+      const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      modalProgressFill.style.width = Math.min(100, Math.max(0, pct)) + '%';
     });
 
     /* ======================================================================
-       BLOQUE 07 — VIDEO FINAL
+       BLOQUE 08 — VIDEO
        ====================================================================== */
 
     const finalVideo = document.getElementById('finalVideo');
     const videoPlayBtn = document.getElementById('videoPlayBtn');
-    const videoNav = document.getElementById('videoNav');
     let musicWasPlayingBeforeVideo = false;
 
     function onVideoPlay() {
@@ -2522,7 +2546,6 @@ y en las que nos queden por vivir.</div>
     }
 
     function onVideoEnded() {
-      if (videoNav) videoNav.classList.add('visible');
       if (musicWasPlayingBeforeVideo && activeSongId && songs[activeSongId] && !musicUserPaused) {
         playSong(songs[activeSongId]);
       }
@@ -2531,14 +2554,19 @@ y en las que nos queden por vivir.</div>
 
     if (videoPlayBtn && finalVideo) {
       videoPlayBtn.addEventListener('click', () => {
-        finalVideo.play().catch(() => {});
+        finalVideo.play().catch(() => {
+          showError('No se pudo reproducir el video. Revisa el archivo.');
+        });
       });
       finalVideo.addEventListener('play', onVideoPlay);
       finalVideo.addEventListener('ended', onVideoEnded);
+      finalVideo.addEventListener('error', () => {
+        showError('No se pudo cargar el video.');
+      });
     }
 
     /* ======================================================================
-       BLOQUE 08 — NAVEGACIÓN ENTRE ESCENAS
+       BLOQUE 09 — NAVEGACIÓN
        ====================================================================== */
 
     function goToScene(index) {
@@ -2547,16 +2575,16 @@ y en las que nos queden por vivir.</div>
       currentScene = index;
       window.scrollTo({ top: 0, behavior: 'auto' });
       updateProgress(index);
+      updateDots(index);
       setSong(sceneSongMap[index] ?? null);
+      saveProgress();
       const activeScene = scenes[index];
       setTimeout(() => {
         activeScene.querySelectorAll('.reveal').forEach(el => {
           if (!el.classList.contains('visible')) revealObserver.observe(el);
         });
-        activeScene.querySelectorAll('.typewriter').forEach(el => {
-          if (!el.dataset.typed) typeObserver.observe(el);
-        });
         if (activeScene.id === 'scene-5') createRain();
+        if (activeScene.id === 'scene-10') triggerFinalEffects();
       }, 60);
     }
 
@@ -2565,28 +2593,40 @@ y en las que nos queden por vivir.</div>
       progressFill.style.width = pct + '%';
     }
 
+    /* ======================================================================
+       BLOQUE 10 — RESET
+       ====================================================================== */
+
     function resetExperience() {
+      // BUG FIX: reset completo, incluyendo estado de música
       if (finalVideo) {
         finalVideo.pause();
         finalVideo.currentTime = 0;
       }
       if (videoPlayBtn) videoPlayBtn.classList.remove('hidden');
-      if (videoNav) videoNav.classList.remove('visible');
       document.querySelectorAll('.reveal').forEach(el => {
         el.classList.remove('visible');
         revealObserver.unobserve(el);
       });
-      document.querySelectorAll('.typewriter').forEach(el => {
-        el.dataset.typed = '';
-        el.textContent = el.dataset.text || '';
-        el.classList.remove('typing');
-        typeObserver.unobserve(el);
+      Object.values(songs).forEach(song => { if (song) song.pause(); });
+      musicStarted = false;
+      musicUserPaused = false;
+      activeSongId = null;
+      musicBtn.classList.remove('available', 'playing');
+      musicBtn.setAttribute('aria-pressed', 'false');
+      readCategories.clear();
+      saveProgress();
+      document.querySelectorAll('.envelope').forEach(btn => {
+        btn.classList.remove('read');
+        const hint = btn.querySelector('.hint-text');
+        if (hint) hint.textContent = 'Toca para abrir';
       });
+      updateReadCounter();
       goToScene(0);
     }
 
     /* ======================================================================
-       BLOQUE 09 — LLUVIA DE LA ESCENA 5
+       BLOQUE 11 — LLUVIA
        ====================================================================== */
 
     function createRain() {
@@ -2605,7 +2645,130 @@ y en las que nos queden por vivir.</div>
     }
 
     /* ======================================================================
-       BLOQUE 10 — EVENTOS GLOBALES
+       BLOQUE 12 — CONFETTI
+       ====================================================================== */
+
+    function triggerConfetti() {
+      const colors = ['#B79B72', '#D6C3AA', '#EAE0D2', '#c9ae84', '#493D35'];
+      const pieces = window.innerWidth < 600 ? 40 : 80;
+      confettiContainer.classList.add('active');
+      for (let i = 0; i < pieces; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2 + Math.random() * 2.5).toFixed(2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.8).toFixed(2) + 's';
+        piece.style.width = (4 + Math.random() * 6) + 'px';
+        piece.style.height = (4 + Math.random() * 6) + 'px';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        confettiContainer.appendChild(piece);
+      }
+      setTimeout(() => {
+        confettiContainer.classList.remove('active');
+        confettiContainer.innerHTML = '';
+      }, 5000);
+    }
+
+    function triggerFinalEffects() {
+      triggerConfetti();
+      const sig = document.getElementById('finalSignature');
+      if (sig) setTimeout(() => sig.classList.add('visible'), 500);
+    }
+
+    /* ======================================================================
+       BLOQUE 13 — ERROR TOAST
+       ====================================================================== */
+
+    let toastTimer = null;
+    function showError(msg) {
+      if (toastTimer) clearTimeout(toastTimer);
+      errorToast.textContent = msg;
+      errorToast.classList.add('visible');
+      toastTimer = setTimeout(() => errorToast.classList.remove('visible'), 4000);
+    }
+
+    /* ======================================================================
+       BLOQUE 14 — LOCALSTORAGE
+       ====================================================================== */
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentScene,
+          readCategories: Array.from(readCategories)
+        }));
+      } catch (e) { /* ignora */ }
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.readCategories)) {
+          data.readCategories.forEach(id => readCategories.add(id));
+        }
+      } catch (e) { /* ignora */ }
+    }
+
+    /* ======================================================================
+       BLOQUE 15 — PANTALLA DE CARGA
+       ====================================================================== */
+
+    function simulateLoader() {
+      const interval = setInterval(() => {
+        loaderProgress += 15 + Math.random() * 20;
+        if (loaderProgress >= 100) {
+          loaderProgress = 100;
+          loaderFill.style.width = '100%';
+          clearInterval(interval);
+          setTimeout(() => {
+            loader.classList.add('hidden');
+            document.body.classList.remove('loading');
+          }, 400);
+        } else {
+          loaderFill.style.width = loaderProgress + '%';
+        }
+      }, 180);
+    }
+
+    /* ======================================================================
+       BLOQUE 16 — BOTONES FLOTANTES
+       ====================================================================== */
+
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const shareBtn = document.getElementById('shareBtn');
+
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {
+          showError('Tu navegador no permite pantalla completa.');
+        });
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Para Camí',
+        text: 'Hay algo que quiero que leas.',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (e) { /* usuario canceló */ }
+      } else {
+        // Fallback WhatsApp
+        const msg = encodeURIComponent(`${shareData.text} ${shareData.url}`);
+        window.open(`https://wa.me/?text=${msg}`, '_blank');
+      }
+    });
+
+    /* ======================================================================
+       BLOQUE 17 — EVENTOS GLOBALES
        ====================================================================== */
 
     document.addEventListener('click', e => {
@@ -2639,22 +2802,30 @@ y en las que nos queden por vivir.</div>
         }
         goToScene(currentScene + 1);
       }
-      if (e.key === 'ArrowLeft' && currentScene > 0) goToScene(currentScene - 1);
+      if (e.key === 'ArrowLeft' && currentScene > 0) {
+        goToScene(currentScene - 1);
+      }
     });
 
     /* ======================================================================
-       BLOQUE 11 — INICIALIZACIÓN
+       BLOQUE 18 — INICIALIZACIÓN
        ====================================================================== */
 
     document.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      buildDots();
       renderEnvelopes();
       updateProgress(0);
+      updateDots(0);
+      updateReadCounter();
+      simulateLoader();
+
       const firstScene = scenes[0];
       firstScene.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-      firstScene.querySelectorAll('.typewriter').forEach(el => typeObserver.observe(el));
+
+      // Mostrar dots nav después de la carga
+      setTimeout(() => dotsNav.classList.add('visible'), 1200);
     });
-
   </script>
-
 </body>
 </html>
